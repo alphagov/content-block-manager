@@ -11,7 +11,7 @@ FactoryBot.define do
 
     document_id { nil }
 
-    scheduled_publication { nil }
+    scheduled_for_publication_at { nil }
 
     instructions_to_publishers { nil }
 
@@ -49,7 +49,7 @@ FactoryBot.define do
 
     trait :scheduled do
       state { :scheduled }
-      scheduled_publication { Time.zone.now.utc }
+      scheduled_for_publication_at { Time.zone.now.utc }
     end
 
     trait :superseded do

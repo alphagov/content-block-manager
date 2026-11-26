@@ -23,7 +23,7 @@ en:
               blank: "Call charges URL cannot be blank"
             major_change:
               inclusion: "Select if users have to know the content has changed"
-            scheduled_publication:
+            scheduled_for_publication_at:
               blank: "Enter publication date and time"
               invalid_date: "Invalid scheduled publication date and time"
               future_date: "Enter a publication date and time in the future"

@@ -77,25 +77,24 @@ RSpec.describe Edition::Workflow, type: :model do
           allow(Current).to receive(:user).and_return(user)
         end
 
-        context "when scheduled_publication is present" do
+        context "when scheduled_for_publication_at is present" do
           let(:scheduled_time) { 7.days.from_now }
           let(:expected_transition_description) do
             {
               previous_state: :draft_complete,
               new_state: :awaiting_review,
               transition_name: :ready_for_review,
-              scheduled_publication: scheduled_time,
               scheduled_for_publication_at: scheduled_time,
             }
           end
 
           before do
-            edition.scheduled_publication = scheduled_time
+            edition.scheduled_for_publication_at = scheduled_time
             edition.save!
             edition.ready_for_review!
           end
 
-          it "asks DomainEvent::record to record the transition with metadata including the timestamp for scheduled publication under both keys" do
+          it "asks DomainEvent::record to record the transition with metadata including the timestamp for scheduled publication" do
             expect(DomainEvent).to have_received(:record).with(
               name: "edition.state_transition.succeeded",
               metadata: expected_transition_description,
@@ -107,7 +106,7 @@ RSpec.describe Edition::Workflow, type: :model do
           end
         end
 
-        context "when scheduled_publication is not present" do
+        context "when scheduled_for_publication_at is not present" do
           let(:expected_transition_description) do
             {
               previous_state: :draft_complete,
@@ -168,7 +167,7 @@ RSpec.describe Edition::Workflow, type: :model do
 
       context "when in 'scheduled' state" do
         before do
-          edition.scheduled_publication = 7.days.since(Time.zone.now).to_date
+          edition.scheduled_for_publication_at = 7.days.since(Time.zone.now).to_date
           edition.state = "scheduled"
         end
 
@@ -178,7 +177,7 @@ RSpec.describe Edition::Workflow, type: :model do
                              :document,
                              block_type: "pension",
                            ),
-                           scheduled_publication: 7.days.since(Time.zone.now).to_date,
+                           scheduled_for_publication_at: 7.days.since(Time.zone.now).to_date,
                            state: "scheduled")
           edition.publish!
           expect(edition).to be_published
@@ -208,7 +207,7 @@ RSpec.describe Edition::Workflow, type: :model do
 
     it "transitions into the scheduled state when scheduling" do
       edition = create(:edition,
-                       scheduled_publication: 7.days.since(Time.zone.now).to_date,
+                       scheduled_for_publication_at: 7.days.since(Time.zone.now).to_date,
                        state: :awaiting_factcheck,
                        document: create(
                          :document,
@@ -219,7 +218,7 @@ RSpec.describe Edition::Workflow, type: :model do
     end
 
     it "transitions into the superseded state when superseding" do
-      edition = create(:edition, :pension, scheduled_publication: 7.days.since(Time.zone.now).to_date, state: "scheduled")
+      edition = create(:edition, :pension, scheduled_for_publication_at: 7.days.since(Time.zone.now).to_date, state: "scheduled")
       edition.supersede!
       expect(edition).to be_superseded
     end
@@ -235,7 +234,7 @@ RSpec.describe Edition::Workflow, type: :model do
 
       context "when in the 'scheduled' state" do
         let(:edition) do
-          create(:edition, :pension, state: :scheduled, scheduled_publication: 1.week.from_now)
+          create(:edition, :pension, state: :scheduled, scheduled_for_publication_at: 1.week.from_now)
         end
 
         it "is NOT permitted" do
@@ -337,43 +336,6 @@ RSpec.describe Edition::Workflow, type: :model do
 
       edition.state = "draft"
       edition.valid?(:scheduling)
-    end
-  end
-
-  describe "keeping scheduled_for_publication_at in sync with scheduled_publication" do
-    let(:edition) { create(:edition, document: create(:document, block_type: "pension")) }
-    let(:time) { Time.zone.local(2030, 1, 2, 9, 30) }
-
-    it "copies scheduled_publication when it is set" do
-      edition.update!(scheduled_publication: time)
-
-      expect(edition.reload.scheduled_for_publication_at).to eq(time)
-    end
-
-    it "copies scheduled_publication when it is set from multiparameter form fields" do
-      edition.update!(
-        "scheduled_publication(1i)" => "2030",
-        "scheduled_publication(2i)" => "1",
-        "scheduled_publication(3i)" => "2",
-        "scheduled_publication(4i)" => "9",
-        "scheduled_publication(5i)" => "30",
-      )
-
-      expect(edition.reload.scheduled_for_publication_at).to eq(time)
-    end
-
-    it "copies scheduled_publication when it is changed" do
-      edition.update!(scheduled_publication: time)
-      edition.update!(scheduled_publication: time + 1.day)
-
-      expect(edition.reload.scheduled_for_publication_at).to eq(time + 1.day)
-    end
-
-    it "clears scheduled_for_publication_at when scheduled_publication is cleared" do
-      edition.update!(scheduled_publication: time)
-      edition.update!(scheduled_publication: nil)
-
-      expect(edition.reload.scheduled_for_publication_at).to be_nil
     end
   end
 

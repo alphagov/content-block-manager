@@ -8,7 +8,7 @@ RSpec.describe ScheduleEditionService do
            state: :awaiting_factcheck,
            document: create(:document, :pension, content_id:),
            details: { "foo" => "Foo text", "bar" => "Bar text" },
-           scheduled_publication: Time.zone.parse("2034-09-02T10:05:00"),
+           scheduled_for_publication_at: Time.zone.parse("2034-09-02T10:05:00"),
            lead_organisation_id: organisation.id)
   end
 
@@ -27,7 +27,7 @@ RSpec.describe ScheduleEditionService do
       expect(SchedulePublishingWorker).to receive(:queue).with(
         having_attributes(
           id: edition.id,
-          scheduled_publication: edition.scheduled_publication,
+          scheduled_for_publication_at: edition.scheduled_for_publication_at,
           scheduled?: true,
         ),
       )
@@ -42,7 +42,7 @@ RSpec.describe ScheduleEditionService do
     it "supersedes any previously scheduled editions" do
       scheduled_editions = create_list(:edition, 2,
                                        document: edition.document,
-                                       scheduled_publication: 7.days.from_now,
+                                       scheduled_for_publication_at: 7.days.from_now,
                                        lead_organisation_id: organisation.id,
                                        state: "scheduled")
 
@@ -76,7 +76,7 @@ RSpec.describe ScheduleEditionService do
           .call(edition)
 
         expect(updated_edition.draft?).to be_truthy
-        expect(updated_edition.scheduled_publication).to be_nil
+        expect(updated_edition.scheduled_for_publication_at).to be_nil
       }.to raise_error(GdsApi::HTTPErrorResponse)
     end
 

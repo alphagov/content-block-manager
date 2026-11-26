@@ -16,13 +16,13 @@ class EditionFormTestClass
     @params = params
   end
 
-  def scheduled_publication_params
+  def scheduled_for_publication_at_params
     {
-      "scheduled_publication(1i)" => params["scheduled_publication(1i)"],
-      "scheduled_publication(2i)" => params["scheduled_publication(2i)"],
-      "scheduled_publication(3i)" => params["scheduled_publication(3i)"],
-      "scheduled_publication(4i)" => params["scheduled_publication(4i)"],
-      "scheduled_publication(5i)" => params["scheduled_publication(5i)"],
+      "scheduled_for_publication_at(1i)" => params["scheduled_for_publication_at(1i)"],
+      "scheduled_for_publication_at(2i)" => params["scheduled_for_publication_at(2i)"],
+      "scheduled_for_publication_at(3i)" => params["scheduled_for_publication_at(3i)"],
+      "scheduled_for_publication_at(4i)" => params["scheduled_for_publication_at(4i)"],
+      "scheduled_for_publication_at(5i)" => params["scheduled_for_publication_at(5i)"],
     }
   end
 end
@@ -49,11 +49,11 @@ RSpec.describe EditionForm do
       let(:params) do
         {
           schedule_publishing: "schedule",
-          "scheduled_publication(1i)" => "2024",
-          "scheduled_publication(2i)" => "1",
-          "scheduled_publication(3i)" => "11",
-          "scheduled_publication(4i)" => "11",
-          "scheduled_publication(5i)" => "22",
+          "scheduled_for_publication_at(1i)" => "2024",
+          "scheduled_for_publication_at(2i)" => "1",
+          "scheduled_for_publication_at(3i)" => "11",
+          "scheduled_for_publication_at(4i)" => "11",
+          "scheduled_for_publication_at(5i)" => "22",
         }
       end
 
@@ -80,16 +80,16 @@ RSpec.describe EditionForm do
       let(:params) do
         {
           schedule_publishing: "schedule",
-          "scheduled_publication(1i)" => "",
-          "scheduled_publication(2i)" => "",
-          "scheduled_publication(3i)" => "",
-          "scheduled_publication(4i)" => "",
-          "scheduled_publication(5i)" => "",
+          "scheduled_for_publication_at(1i)" => "",
+          "scheduled_for_publication_at(2i)" => "",
+          "scheduled_for_publication_at(3i)" => "",
+          "scheduled_for_publication_at(4i)" => "",
+          "scheduled_for_publication_at(5i)" => "",
         }
       end
 
       it "raises a validation error" do
-        it_raises_a_validation_error(object, "scheduled_publication.blank")
+        it_raises_a_validation_error(object, "scheduled_for_publication_at.blank")
       end
     end
 
@@ -97,16 +97,16 @@ RSpec.describe EditionForm do
       let(:params) do
         {
           schedule_publishing: "schedule",
-          "scheduled_publication(1i)" => "2024",
-          "scheduled_publication(2i)" => "1",
-          "scheduled_publication(3i)" => "11",
-          "scheduled_publication(4i)" => "",
-          "scheduled_publication(5i)" => "",
+          "scheduled_for_publication_at(1i)" => "2024",
+          "scheduled_for_publication_at(2i)" => "1",
+          "scheduled_for_publication_at(3i)" => "11",
+          "scheduled_for_publication_at(4i)" => "",
+          "scheduled_for_publication_at(5i)" => "",
         }
       end
 
       it "raises a validation error" do
-        it_raises_a_validation_error(object, "scheduled_publication.time.blank")
+        it_raises_a_validation_error(object, "scheduled_for_publication_at.time.blank")
       end
     end
 
@@ -114,16 +114,16 @@ RSpec.describe EditionForm do
       let(:params) do
         {
           schedule_publishing: "schedule",
-          "scheduled_publication(1i)" => "",
-          "scheduled_publication(2i)" => "",
-          "scheduled_publication(3i)" => "",
-          "scheduled_publication(4i)" => "11",
-          "scheduled_publication(5i)" => "22",
+          "scheduled_for_publication_at(1i)" => "",
+          "scheduled_for_publication_at(2i)" => "",
+          "scheduled_for_publication_at(3i)" => "",
+          "scheduled_for_publication_at(4i)" => "11",
+          "scheduled_for_publication_at(5i)" => "22",
         }
       end
 
       it "raises a validation error" do
-        it_raises_a_validation_error(object, "scheduled_publication.date.blank")
+        it_raises_a_validation_error(object, "scheduled_for_publication_at.date.blank")
       end
     end
 
@@ -131,16 +131,16 @@ RSpec.describe EditionForm do
       let(:params) do
         {
           schedule_publishing: "schedule",
-          "scheduled_publication(1i)" => "2024",
-          "scheduled_publication(2i)" => "",
-          "scheduled_publication(3i)" => "",
-          "scheduled_publication(4i)" => "11",
-          "scheduled_publication(5i)" => "",
+          "scheduled_for_publication_at(1i)" => "2024",
+          "scheduled_for_publication_at(2i)" => "",
+          "scheduled_for_publication_at(3i)" => "",
+          "scheduled_for_publication_at(4i)" => "11",
+          "scheduled_for_publication_at(5i)" => "",
         }
       end
 
       it "raises a validation error" do
-        it_raises_a_validation_error(object, "scheduled_publication.invalid_date")
+        it_raises_a_validation_error(object, "scheduled_for_publication_at.invalid_date")
       end
     end
 
@@ -148,16 +148,16 @@ RSpec.describe EditionForm do
       let(:params) do
         {
           schedule_publishing: "schedule",
-          "scheduled_publication(1i)" => "2024",
-          "scheduled_publication(2i)" => "ssss",
-          "scheduled_publication(3i)" => "dddd",
-          "scheduled_publication(4i)" => "11",
-          "scheduled_publication(5i)" => "11",
+          "scheduled_for_publication_at(1i)" => "2024",
+          "scheduled_for_publication_at(2i)" => "ssss",
+          "scheduled_for_publication_at(3i)" => "dddd",
+          "scheduled_for_publication_at(4i)" => "11",
+          "scheduled_for_publication_at(5i)" => "11",
         }
       end
 
       it "raises a validation error" do
-        it_raises_a_validation_error(object, "scheduled_publication.invalid_date")
+        it_raises_a_validation_error(object, "scheduled_for_publication_at.invalid_date")
       end
     end
 
@@ -165,16 +165,16 @@ RSpec.describe EditionForm do
       let(:params) do
         {
           schedule_publishing: "schedule",
-          "scheduled_publication(1i)" => "1900",
-          "scheduled_publication(2i)" => "1",
-          "scheduled_publication(3i)" => "11",
-          "scheduled_publication(4i)" => "11",
-          "scheduled_publication(5i)" => "22",
+          "scheduled_for_publication_at(1i)" => "1900",
+          "scheduled_for_publication_at(2i)" => "1",
+          "scheduled_for_publication_at(3i)" => "11",
+          "scheduled_for_publication_at(4i)" => "11",
+          "scheduled_for_publication_at(5i)" => "22",
         }
       end
 
       it "does not raise a validation error" do
-        it_raises_a_validation_error(object, "scheduled_publication.future_date")
+        it_raises_a_validation_error(object, "scheduled_for_publication_at.future_date")
       end
     end
   end

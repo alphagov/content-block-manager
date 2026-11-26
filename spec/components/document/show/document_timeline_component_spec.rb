@@ -9,7 +9,7 @@ RSpec.describe Document::Show::DocumentTimelineComponent, type: :component do
       :pension,
       change_note: nil,
       internal_change_note: nil,
-      scheduled_publication: 2.days.from_now,
+      scheduled_for_publication_at: 2.days.from_now,
     )
     version_1 = build_stubbed(
       :content_block_version,

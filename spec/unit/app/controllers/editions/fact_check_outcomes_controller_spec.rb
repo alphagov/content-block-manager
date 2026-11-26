@@ -21,7 +21,7 @@ RSpec.describe Editions::FactCheckOutcomesController, type: :controller do
     end
 
     context "when the edition is going to be scheduled" do
-      let(:edition) { create(:edition, :pension, id: 123, document: document, scheduled_publication: Time.zone.now) }
+      let(:edition) { create(:edition, :pension, id: 123, document: document, scheduled_for_publication_at: Time.zone.now) }
 
       it "uses the page title defined in the locale file" do
         expect(assigns(:title)).to eq(I18n.t("edition.outcomes.heading.fact_check"))
@@ -29,7 +29,7 @@ RSpec.describe Editions::FactCheckOutcomesController, type: :controller do
     end
 
     context "when the edition is going to be published" do
-      let(:edition) { create(:edition, :pension, id: 123, document: document, scheduled_publication: nil) }
+      let(:edition) { create(:edition, :pension, id: 123, document: document, scheduled_for_publication_at: nil) }
 
       it "uses the page title defined in the locale file" do
         expect(assigns(:title)).to eq(I18n.t("edition.outcomes.heading.fact_check"))
@@ -228,7 +228,7 @@ RSpec.describe Editions::FactCheckOutcomesController, type: :controller do
       end
 
       context "and the edition is due to be scheduled" do
-        let(:edition) { create(:edition, :pension, id: 123, document: document, scheduled_publication: Time.zone.now) }
+        let(:edition) { create(:edition, :pension, id: 123, document: document, scheduled_for_publication_at: Time.zone.now) }
 
         it "schedules the edition" do
           expect(schedule_edition_service).to have_received(:call).with(edition)

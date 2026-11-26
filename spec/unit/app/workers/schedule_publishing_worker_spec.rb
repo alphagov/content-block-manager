@@ -11,7 +11,7 @@ RSpec.describe SchedulePublishingWorker do
   describe "#perform" do
     it "publishes a scheduled edition" do
       document = create(:document, :pension)
-      edition = create(:edition, document:, state: "scheduled", scheduled_publication: Time.zone.now + 1.day)
+      edition = create(:edition, document:, state: "scheduled", scheduled_for_publication_at: Time.zone.now + 1.day)
 
       publish_service_mock = double
       allow(publish_service_mock).to receive(:verify)
@@ -25,7 +25,7 @@ RSpec.describe SchedulePublishingWorker do
 
     it "raises an error if the edition cannot be published" do
       document = create(:document, :pension)
-      edition = create(:edition, document:, state: "scheduled", scheduled_publication: 7.days.since(Time.zone.now).to_date)
+      edition = create(:edition, document:, state: "scheduled", scheduled_for_publication_at: 7.days.since(Time.zone.now).to_date)
 
       publish_service_mock = double
       exception = PublishEditionService::PublishingFailureError.new(
@@ -54,7 +54,7 @@ RSpec.describe SchedulePublishingWorker do
 
     it "returns without consequence if the edition is deleted" do
       document = create(:document, :pension)
-      edition = create(:edition, document:, state: :deleted, scheduled_publication: 1.day.from_now)
+      edition = create(:edition, document:, state: :deleted, scheduled_for_publication_at: 1.day.from_now)
       publish_edition_service_mock = spy
       allow(PublishEditionService).to receive(:new).and_return(publish_edition_service_mock)
 
@@ -73,14 +73,14 @@ RSpec.describe SchedulePublishingWorker do
       edition = create(
         :edition,
         document:, state: "scheduled",
-        scheduled_publication: 1.day.from_now
+        scheduled_for_publication_at: 1.day.from_now
       )
 
       SchedulePublishingWorker.queue(edition)
 
       expect(job = SchedulePublishingWorker.jobs.last).to be
       expect(job["args"].first).to eq(edition.id)
-      expect(job["at"].to_i).to eq(edition.scheduled_publication.to_i)
+      expect(job["at"].to_i).to eq(edition.scheduled_for_publication_at.to_i)
     end
   end
 
@@ -91,7 +91,7 @@ RSpec.describe SchedulePublishingWorker do
         :edition,
         document:,
         state: "scheduled",
-        scheduled_publication: 1.day.from_now,
+        scheduled_for_publication_at: 1.day.from_now,
       )
 
       control_document = create(:document, :pension)
@@ -99,7 +99,7 @@ RSpec.describe SchedulePublishingWorker do
         :edition,
         document: control_document,
         state: "scheduled",
-        scheduled_publication: 1.day.from_now,
+        scheduled_for_publication_at: 1.day.from_now,
       )
 
       with_real_sidekiq do
@@ -115,7 +115,7 @@ RSpec.describe SchedulePublishingWorker do
         control_job = Sidekiq::ScheduledSet.new.first
 
         expect(control_edition.id).to eq(control_job.[]("args").first)
-        expect(control_edition.scheduled_publication.to_i).to eq(control_job.at.to_i)
+        expect(control_edition.scheduled_for_publication_at.to_i).to eq(control_job.at.to_i)
       end
     end
   end
@@ -127,7 +127,7 @@ RSpec.describe SchedulePublishingWorker do
         :edition,
         document: document_1,
         state: "scheduled",
-        scheduled_publication: 1.day.from_now,
+        scheduled_for_publication_at: 1.day.from_now,
       )
 
       document_2 = create(:document, :pension)
@@ -135,7 +135,7 @@ RSpec.describe SchedulePublishingWorker do
         :edition,
         document: document_2,
         state: "scheduled",
-        scheduled_publication: 1.day.from_now,
+        scheduled_for_publication_at: 1.day.from_now,
       )
 
       with_real_sidekiq do

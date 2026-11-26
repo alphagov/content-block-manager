@@ -15,7 +15,7 @@ RSpec.describe Document::Index::SummaryCardComponent, type: :component do
       details: { foo: "bar", something: "else" },
       creator: build(:user),
       lead_organisation_id: organisation.id,
-      scheduled_publication: Time.zone.now,
+      scheduled_for_publication_at: Time.zone.now,
       state: "published",
       updated_at: 1.day.ago,
       document: document,
@@ -65,7 +65,7 @@ RSpec.describe Document::Index::SummaryCardComponent, type: :component do
   describe "when the edition is scheduled" do
     it "returns the scheduled value" do
       edition.state = "scheduled"
-      edition.scheduled_publication = Time.zone.now
+      edition.scheduled_for_publication_at = Time.zone.now
 
       render_inline(described_class.new(document:))
 
