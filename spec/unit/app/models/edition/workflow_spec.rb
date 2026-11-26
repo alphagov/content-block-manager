@@ -338,6 +338,43 @@ RSpec.describe Edition::Workflow, type: :model do
     end
   end
 
+  describe "keeping scheduled_for_publication_at in sync with scheduled_publication" do
+    let(:edition) { create(:edition, document: create(:document, block_type: "pension")) }
+    let(:time) { Time.zone.local(2030, 1, 2, 9, 30) }
+
+    it "copies scheduled_publication when it is set" do
+      edition.update!(scheduled_publication: time)
+
+      expect(edition.reload.scheduled_for_publication_at).to eq(time)
+    end
+
+    it "copies scheduled_publication when it is set from multiparameter form fields" do
+      edition.update!(
+        "scheduled_publication(1i)" => "2030",
+        "scheduled_publication(2i)" => "1",
+        "scheduled_publication(3i)" => "2",
+        "scheduled_publication(4i)" => "9",
+        "scheduled_publication(5i)" => "30",
+      )
+
+      expect(edition.reload.scheduled_for_publication_at).to eq(time)
+    end
+
+    it "copies scheduled_publication when it is changed" do
+      edition.update!(scheduled_publication: time)
+      edition.update!(scheduled_publication: time + 1.day)
+
+      expect(edition.reload.scheduled_for_publication_at).to eq(time + 1.day)
+    end
+
+    it "clears scheduled_for_publication_at when scheduled_publication is cleared" do
+      edition.update!(scheduled_publication: time)
+      edition.update!(scheduled_publication: nil)
+
+      expect(edition.reload.scheduled_for_publication_at).to be_nil
+    end
+  end
+
   # Using Edition.available_states here to ensure that any new states added in the future are included automatically
   # and these tests will fail, forcing the user to decide whether the new state is in-progress or not.
   describe "#in_progress" do

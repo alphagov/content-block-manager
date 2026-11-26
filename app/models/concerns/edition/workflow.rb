@@ -28,6 +28,8 @@ module Edition::Workflow
 
     date_attributes :scheduled_publication
 
+    before_save :sync_scheduled_for_publication_at, if: :will_save_change_to_scheduled_publication?
+
     validates_with ScheduledPublicationValidator, if: -> { validation_context == :scheduling || state == "scheduled" }
 
     state_machine auto_scopes: true do
@@ -98,6 +100,12 @@ module Edition::Workflow
 
     def in_progress?
       state.to_sym.in?(self.class.in_progress_states)
+    end
+
+  private
+
+    def sync_scheduled_for_publication_at
+      self.scheduled_for_publication_at = scheduled_publication
     end
   end
 end
