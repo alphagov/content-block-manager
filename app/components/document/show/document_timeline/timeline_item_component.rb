@@ -47,14 +47,18 @@ private
 
   def datetime_string
     # For V1 we need a bit of logic here to handle historic Version/Domain Event pairs created before the update to DomainEvent metadata population
-    if domain_event.metadata.key?("scheduled_publication")
-      "on #{Time.zone.parse(domain_event.metadata['scheduled_publication']).to_fs(:long_ordinal_with_at)}"
+    if scheduled_time_from_metadata
+      "on #{Time.zone.parse(scheduled_time_from_metadata).to_fs(:long_ordinal_with_at)}"
     elsif version.item.scheduled_publication
       "on #{version.item.scheduled_publication.to_fs(:long_ordinal_with_at)}"
     else
       # Backup to prevent exception for Version/DomainEvent pairs which would have been affected by the bug caused by manual publishing
       ""
     end
+  end
+
+  def scheduled_time_from_metadata
+    domain_event.metadata["scheduled_for_publication_at"] || domain_event.metadata["scheduled_publication"]
   end
 
   def outcome
