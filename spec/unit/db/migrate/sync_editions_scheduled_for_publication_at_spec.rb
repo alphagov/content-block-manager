@@ -11,7 +11,7 @@ require Rails.root.join("db/migrate/20261126123128_resync_editions_scheduled_for
 
     def create_edition(scheduled_publication:, scheduled_for_publication_at:)
       create(:edition, document:).tap do |edition|
-        edition.update_columns(scheduled_publication:, scheduled_for_publication_at:)
+        Edition.where(id: edition.id).update_all(scheduled_publication:, scheduled_for_publication_at:)
       end
     end
 

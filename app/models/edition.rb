@@ -1,4 +1,6 @@
 class Edition < ApplicationRecord
+  self.ignored_columns += %w[scheduled_publication]
+
   validates :title, presence: true
   validates :change_note, presence: true, if: :major_change?, on: :change_note
   validates :major_change, inclusion: [true, false], on: :change_note
