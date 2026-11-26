@@ -57,6 +57,9 @@ Rails.application.routes.draw do
           post "complete-workflow", to: "pre_publication_reviews#complete_workflow", as: :complete_workflow
         end
       end
+    concern :has_workflow do
+      get "/internal-note", to: "internal_notes#internal_note", as: :internal_note
+      post "/update-internal-note", to: "internal_notes#update_internal_note", as: :update_internal_note
     end
 
     resources :time_period_editions, only: %i[new create]

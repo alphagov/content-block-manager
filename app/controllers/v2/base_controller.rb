@@ -7,6 +7,9 @@ module V2
         :description,
         :lead_organisation_id,
         :instructions_to_publishers,
+        :internal_change_note,
+        :change_note,
+        :scheduled_for_publication_at,
         :title,
       ).merge(creator: current_user)
     end
