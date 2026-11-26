@@ -18,7 +18,7 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
 
       it "renders the review page" do
         expect(response).to have_http_status(:ok)
-        expect(response).to render_template("v2/pre_publication_reviews/review")
+        expect(response).to render_template("v2/editions/workflow/review")
       end
 
       it "renders the correct page title from the helper method" do
@@ -68,7 +68,7 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
 
         expect(edition.reload).to be_draft
         expect(response).to have_http_status(:unprocessable_content)
-        expect(response).to render_template("v2/pre_publication_reviews/review")
+        expect(response).to render_template("v2/editions/workflow/review")
 
         expect(response.body).to include("There is a problem")
         expect(response.body).to include(
