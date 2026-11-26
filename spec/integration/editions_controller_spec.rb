@@ -185,6 +185,24 @@ RSpec.describe EditionsController, type: :request do
         expect(author.user_id).to eq(version.whodunnit.to_i)
       end
 
+      it "ignores a scheduled publication date posted with the edition" do
+        post editions_path, params: {
+          "edition": {
+            document_attributes:,
+            details:,
+            title: "Another title",
+            lead_organisation_id: organisation.id,
+            "scheduled_publication(1i)": "2030",
+            "scheduled_publication(2i)": "1",
+            "scheduled_publication(3i)": "2",
+            "scheduled_publication(4i)": "9",
+            "scheduled_publication(5i)": "30",
+          },
+        }
+
+        expect(Edition.last.scheduled_publication).to be_nil
+      end
+
       it "should render the template when a validation error is raised" do
         renders_errors do
           post editions_path, params: {
