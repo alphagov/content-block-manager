@@ -23,14 +23,6 @@ module V2
 
   private
 
-    def set_edition
-      @edition = V2::Edition.find(params[:edition_id])
-    end
-
-    def set_document
-      @document = V2::Document.find(params[:document_id])
-    end
-
     def page_title
       block_name = @edition.document.block_type.humanize.downcase
       "Review #{block_name}"

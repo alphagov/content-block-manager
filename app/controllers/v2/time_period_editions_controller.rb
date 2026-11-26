@@ -1,8 +1,9 @@
 module V2
   class TimePeriodEditionsController < BaseController
+    before_action :set_document, :set_edition, only: %i[edit update]
     def new
       if document_id_in_params?
-        @document = V2::Document.find(params[:document_id])
+        set_document
         @edition = @document.latest_published_edition.dup
       else
         @edition = V2::TimePeriodEdition.new
@@ -14,7 +15,7 @@ module V2
       @edition = V2::TimePeriodEdition.new(edition_params)
 
       if document_id_in_params?
-        @document = V2::Document.find(params[:document_id])
+        set_document
         @edition.document = @document
       else
         @document = @edition.build_document(block_type:)
@@ -32,14 +33,9 @@ module V2
 
     def show; end
 
-    def edit
-      @edition = V2::TimePeriodEdition.find(params[:id])
-      @document = @edition.document
-    end
+    def edit; end
 
     def update
-      @edition = V2::TimePeriodEdition.find(params[:id])
-      @document = @edition.document
       @edition.assign_attributes(edition_params.except(:creator))
 
       if @edition.save
