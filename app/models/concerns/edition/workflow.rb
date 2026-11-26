@@ -86,6 +86,7 @@ module Edition::Workflow
           new_state: new_state,
           transition_name: event,
           scheduled_publication: scheduled_publication,
+          scheduled_for_publication_at: scheduled_for_publication_at,
         }.compact,
       )
     end

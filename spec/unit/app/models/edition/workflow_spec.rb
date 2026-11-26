@@ -78,22 +78,24 @@ RSpec.describe Edition::Workflow, type: :model do
         end
 
         context "when scheduled_publication is present" do
+          let(:scheduled_time) { 7.days.from_now }
           let(:expected_transition_description) do
             {
               previous_state: :draft_complete,
               new_state: :awaiting_review,
               transition_name: :ready_for_review,
-              scheduled_publication: 7.days.from_now,
+              scheduled_publication: scheduled_time,
+              scheduled_for_publication_at: scheduled_time,
             }
           end
 
           before do
-            edition.scheduled_publication = expected_transition_description[:scheduled_publication]
+            edition.scheduled_publication = scheduled_time
             edition.save!
             edition.ready_for_review!
           end
 
-          it "asks DomainEvent::record to record the transition with metadata including the timestamp for scheduled publication" do
+          it "asks DomainEvent::record to record the transition with metadata including the timestamp for scheduled publication under both keys" do
             expect(DomainEvent).to have_received(:record).with(
               name: "edition.state_transition.succeeded",
               metadata: expected_transition_description,
