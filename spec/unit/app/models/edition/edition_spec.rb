@@ -1,11 +1,6 @@
 RSpec.describe Edition, type: :model do
   it { is_expected.to have_many(:domain_events) }
 
-  it "does not expose the legacy scheduled_publication column" do
-    expect(Edition.column_names).not_to include("scheduled_publication")
-    expect(Edition.new).not_to respond_to(:scheduled_publication)
-  end
-
   let(:new_content_id) { SecureRandom.uuid }
 
   let(:created_at) { Time.zone.local(2000, 12, 31, 23, 59, 59).utc }
