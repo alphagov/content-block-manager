@@ -268,7 +268,7 @@ RSpec.describe Edition::Show::ActionsComponent, type: :component do
 
       context "when the edition doesn't have a scheduled publication date" do
         before do
-          edition.scheduled_publication = nil
+          edition.scheduled_for_publication_at = nil
           component = described_class.new(edition: edition)
           render_inline component
         end
@@ -281,7 +281,7 @@ RSpec.describe Edition::Show::ActionsComponent, type: :component do
 
       context "when the edition has a scheduled publication date" do
         before do
-          edition.scheduled_publication = Time.zone.now + 1.day
+          edition.scheduled_for_publication_at = Time.zone.now + 1.day
           component = described_class.new(edition: edition)
           render_inline component
         end

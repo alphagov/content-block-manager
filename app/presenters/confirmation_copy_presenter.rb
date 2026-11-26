@@ -26,7 +26,7 @@ private
   attr_reader :edition
 
   def date
-    I18n.l(edition.scheduled_publication, format: :long_ordinal) if edition.scheduled_publication
+    I18n.l(edition.scheduled_for_publication_at, format: :long_ordinal) if edition.scheduled_for_publication_at
   end
 
   def block_type

@@ -115,7 +115,7 @@ RSpec.describe Edition::Workflow::ReviewActionsComponent, type: :component do
     describe "submit button" do
       describe "text" do
         context "when publication has been scheduled" do
-          before { edition.scheduled_publication = 1.week.from_now }
+          before { edition.scheduled_for_publication_at = 1.week.from_now }
 
           it "names the button 'Schedule'" do
             render_inline(component)
@@ -151,7 +151,7 @@ RSpec.describe Edition::Workflow::ReviewActionsComponent, type: :component do
 
       describe "action" do
         context "when publication has been scheduled" do
-          before { edition.scheduled_publication = 1.week.from_now }
+          before { edition.scheduled_for_publication_at = 1.week.from_now }
 
           it "provides the 'schedule' action" do
             render_inline(component)
@@ -161,7 +161,7 @@ RSpec.describe Edition::Workflow::ReviewActionsComponent, type: :component do
         end
 
         context "when publication has NOT been scheduled" do
-          before { edition.scheduled_publication = nil }
+          before { edition.scheduled_for_publication_at = nil }
 
           it "provides the 'publish' action" do
             render_inline(component)

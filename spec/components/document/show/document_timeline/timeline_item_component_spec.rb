@@ -533,7 +533,7 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
 
     context "when scheduled_for_publication_at is present in the DomainEvent metadata" do
       before do
-        edition.scheduled_publication = nil
+        edition.scheduled_for_publication_at = nil
         domain_event.metadata = {
           "scheduled_for_publication_at" => "2026-01-01T13:05:00.000Z",
           "scheduled_publication" => "2025-06-30T09:00:00.000Z",
@@ -553,7 +553,7 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
 
     context "when only the legacy scheduled_publication key is present in the DomainEvent metadata" do
       before do
-        edition.scheduled_publication = nil
+        edition.scheduled_for_publication_at = nil
         domain_event.metadata = { "scheduled_publication" => "2026-01-01T13:05:00.000Z" }
       end
 
@@ -568,9 +568,9 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
       end
     end
 
-    context "when scheduled_publication is present in the Edition" do
+    context "when scheduled_for_publication_at is present in the Edition" do
       before do
-        edition.scheduled_publication = Time.zone.parse("2026-01-01 13:05")
+        edition.scheduled_for_publication_at = Time.zone.parse("2026-01-01 13:05")
       end
 
       it "sets the #title to be 'Scheduled for publishing {string}'" do
@@ -584,9 +584,9 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
       end
     end
 
-    context "when scheduled_publication is not present" do
+    context "when scheduled_for_publication_at is not present" do
       before do
-        edition.scheduled_publication = nil
+        edition.scheduled_for_publication_at = nil
         domain_event.metadata = {}
       end
 

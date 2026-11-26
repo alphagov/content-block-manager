@@ -716,12 +716,12 @@ RSpec.describe Edition, type: :model do
 
   describe "#is_scheduling?" do
     it "should return true if the edition is being scheduled" do
-      edition.scheduled_publication = Time.zone.now
+      edition.scheduled_for_publication_at = Time.zone.now
       expect(edition.is_scheduling?).to be true
     end
 
     it "should return false if the edition is not being scheduled" do
-      edition.scheduled_publication = nil
+      edition.scheduled_for_publication_at = nil
       expect(edition.is_scheduling?).to be false
     end
   end

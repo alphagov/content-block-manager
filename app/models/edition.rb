@@ -108,7 +108,7 @@ class Edition < ApplicationRecord
   end
 
   def is_scheduling?
-    scheduled_publication.present?
+    scheduled_for_publication_at.present?
   end
 
   def is_deletable?

@@ -27,11 +27,11 @@ private
   end
 
   def scheduled_value
-    I18n.l(edition.scheduled_publication, format: :long_ordinal)
+    I18n.l(edition.scheduled_for_publication_at, format: :long_ordinal)
   end
 
   def status_item
-    if edition.scheduled_publication
+    if edition.scheduled_for_publication_at
       {
         key: "Scheduled date and time",
         value: scheduled_value,
