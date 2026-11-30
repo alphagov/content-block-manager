@@ -62,6 +62,28 @@ RSpec.describe V2::Edition, type: :model do
       end
     end
 
+    describe "change_note validation on #update_change_note" do
+      context "when major_change is false" do
+        it "is valid when change_note is nil" do
+          edition = concrete_edition_class.new(major_change: false, change_note: nil, title: "A title", lead_organisation_id: SecureRandom.uuid, document:, creator:)
+          expect(edition.valid?(:update_change_note)).to be(true)
+        end
+      end
+
+      context "when major_change is true" do
+        it "is valid when change_note is provided" do
+          edition = concrete_edition_class.new(change_note: "A change note", major_change: true, title: "A title", lead_organisation_id: SecureRandom.uuid, document:, creator:)
+          expect(edition.valid?(:update_change_note)).to be(true)
+        end
+
+        it "is invalid when change_note is nil" do
+          edition = concrete_edition_class.new(major_change: true, change_note: nil, title: "Valid title", lead_organisation_id: SecureRandom.uuid, document:, creator:)
+          expect(edition.valid?(:update_change_note)).to be(false)
+          expect(edition.errors[:change_note]).to include("cannot be blank")
+        end
+      end
+    end
+
     describe "lead_organisation_id presence validation" do
       it "is invalid when lead_organisation_id is blank" do
         edition = concrete_edition_class.new(title: "Valid Title", lead_organisation_id: nil, document:, creator:)

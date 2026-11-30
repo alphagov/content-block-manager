@@ -8,6 +8,7 @@ module V2
         :lead_organisation_id,
         :instructions_to_publishers,
         :internal_change_note,
+        :major_change,
         :change_note,
         :scheduled_for_publication_at,
         :title,
