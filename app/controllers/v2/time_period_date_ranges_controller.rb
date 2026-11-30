@@ -12,7 +12,7 @@ module V2
         notice_key = has_associated_date_range ? "update.success" : "create.success"
         flash[:success] = I18n.t("v2.time_period_edition.#{notice_key}")
 
-        redirect_to v2_document_edition_pre_publication_review_path(@document, @edition)
+        redirect_to initial_or_subsequent_edition_workflow_path
       else
         @error_summary_errors = @edition.errors.map do |error|
           {

@@ -119,12 +119,34 @@ RSpec.describe "V2::TimePeriodDateRange", type: :request do
           expect(edition.date_range.end).to eq(Time.zone.parse(end_date))
         end
 
-        it "redirects to the review path with the creation success message" do
-          patch v2_document_edition_date_range_path(document, edition),
-                params: valid_date_range_attributes
+        context "when the edition is a first edition" do
+          before do
+            allow(V2::Document).to receive(:find).with(document.id.to_s).and_return(document)
+            allow(document).to receive(:is_new_block?).and_return(true)
+          end
 
-          expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(document, edition))
-          expect(flash[:success]).to eq(I18n.t("v2.time_period_edition.create.success"))
+          it "redirects to the review path with the creation success message" do
+            patch v2_document_edition_date_range_path(document, edition),
+                  params: valid_date_range_attributes
+
+            expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(document, edition))
+            expect(flash[:success]).to eq(I18n.t("v2.time_period_edition.create.success"))
+          end
+        end
+
+        context "when the edition is not a first edition" do
+          before do
+            allow(V2::Document).to receive(:find).with(document.id.to_s).and_return(document)
+            allow(document).to receive(:is_new_block?).and_return(false)
+          end
+
+          it "redirects to the internal note path with the creation success message" do
+            patch v2_document_edition_date_range_path(document, edition),
+                  params: valid_date_range_attributes
+
+            expect(response).to redirect_to(v2_document_edition_internal_note_path(document, edition))
+            expect(flash[:success]).to eq(I18n.t("v2.time_period_edition.create.success"))
+          end
         end
       end
 
@@ -164,12 +186,34 @@ RSpec.describe "V2::TimePeriodDateRange", type: :request do
           expect(existing_date_range.end).to eq(Time.zone.parse(updated_end_date))
         end
 
-        it "redirects to the review path with the update success message" do
-          patch v2_document_edition_date_range_path(document, edition),
-                params: update_params
+        context "when the edition is a first edition" do
+          before do
+            allow(V2::Document).to receive(:find).with(document.id.to_s).and_return(document)
+            allow(document).to receive(:is_new_block?).and_return(true)
+          end
 
-          expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(document, edition))
-          expect(flash[:success]).to eq(I18n.t("v2.time_period_edition.update.success"))
+          it "redirects to the review path with the update success message" do
+            patch v2_document_edition_date_range_path(document, edition),
+                  params: valid_date_range_attributes
+
+            expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(document, edition))
+            expect(flash[:success]).to eq(I18n.t("v2.time_period_edition.update.success"))
+          end
+        end
+
+        context "when the edition is not a first edition" do
+          before do
+            allow(V2::Document).to receive(:find).with(document.id.to_s).and_return(document)
+            allow(document).to receive(:is_new_block?).and_return(false)
+          end
+
+          it "redirects to the internal note path with the update success message" do
+            patch v2_document_edition_date_range_path(document, edition),
+                  params: valid_date_range_attributes
+
+            expect(response).to redirect_to(v2_document_edition_internal_note_path(document, edition))
+            expect(flash[:success]).to eq(I18n.t("v2.time_period_edition.update.success"))
+          end
         end
       end
     end

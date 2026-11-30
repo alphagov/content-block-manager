@@ -20,6 +20,14 @@ module V2
 
   private
 
+    def initial_or_subsequent_edition_workflow_path
+      if @document.is_new_block?
+        v2_document_edition_pre_publication_review_path(@document, @edition)
+      else
+        v2_document_edition_internal_note_path(@document, @edition)
+      end
+    end
+
     def set_edition
       id = params[:edition_id] || params[:id]
       @edition = V2::Edition.find(id)

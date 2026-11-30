@@ -18,9 +18,24 @@ Feature: Create Time Period Edition
     Then I see the Time Period Date Range fields pre-populated with the existing date range's data
     When I update the date range
     And I save and continue
-    Then I see the pre publication review page
+    Then I see the internal note page
     And I see that the Edition was created successfully
+    Then I fill out the internal note page
+    And I save and continue
+    Then I see the pre publication review page
+    And I see that the internal note has been saved
+    And I see that the internal note is present on the review page
     And I see that the document's edition and date range have been updated with the details that I entered
+    Then I confirm that the block details are correct and continue
+    And I see that the internal note is present on the timeline
+
+    Scenario: Editor can leave Internal Note blank
+      When I save and continue
+      And I save and continue
+      And I see the internal note page
+      And I save and continue
+      Then I see the pre publication review page
+      And I see that the internal note has been left blank
 
   Scenario: Editor can navigate back to the document show page
     When I click the back link

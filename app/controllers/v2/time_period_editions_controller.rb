@@ -44,7 +44,7 @@ module V2
         else
           flash[:success] = I18n.t("v2.time_period_edition.update.success")
 
-          redirect_to v2_document_edition_pre_publication_review_path(@document, @edition)
+          redirect_to initial_or_subsequent_edition_workflow_path
         end
       else
         render :edit, status: :unprocessable_content

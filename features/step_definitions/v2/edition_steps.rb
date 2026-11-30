@@ -50,6 +50,14 @@ And("I see that the Edition was created successfully") do
   expect(page).to have_content(I18n.t("v2.time_period_edition.create.success"))
 end
 
+And("I see that the internal note has been saved") do
+  expect(page).to have_content(I18n.t("v2.edition.internal_note.saved"))
+end
+
+And("I see that the internal note has been left blank") do
+  expect(page).to have_content(I18n.t("v2.edition.internal_note.blank"))
+end
+
 Then("I see that the Edition was updated successfully") do
   expect(page).to have_content(I18n.t("v2.time_period_edition.update.success"))
 end
@@ -63,6 +71,7 @@ When("a Time Period Edition exists") do
     description: initial_details.description,
     lead_organisation_id: organisation.id,
     instructions_to_publishers: initial_details.instructions_to_publishers,
+    internal_change_note: "Internal note to GDS editors",
     date_range: FactoryBot.build(:v2_time_period_date_range, start: initial_details.date_range[:start], end: initial_details.date_range[:end]),
   )
   puts "Created Time Period Edition with ID: #{@time_period_edition.id}"

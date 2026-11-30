@@ -103,3 +103,10 @@ And("I see the time period created event on the timeline") do
   expect(page).to have_selector(".timeline__title", text: "Time period created")
   expect(page).to have_selector(".timeline__byline", text: "by #{@user.name}")
 end
+
+Then("I see that the internal note is present on the timeline") do
+  within(".timeline__note--internal") do
+    expect(page).to have_selector(".timeline__title", text: "Internal note")
+    expect(page).to have_selector(".govuk-body", text: "Internal note to GDS editors")
+  end
+end
