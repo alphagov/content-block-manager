@@ -36,6 +36,16 @@ RSpec.describe "V2 time period editions routing", type: :routing do
         end
       end
 
+      describe "V2 Internal Notes controller" do
+        it "routes 'v2/documents/:document_id/editions/:id/internal-note' to 'v2/internal_notes#internal_note'" do
+          expect(get: "/v2/documents/1234/editions/5678/internal-note").to route_to("v2/internal_notes#internal_note", document_id: "1234", edition_id: "5678")
+        end
+
+        it "routes 'v2/documents/:document_id/editions/:id/update-internal-note' to 'v2/internal_notes#update_internal_note'" do
+          expect(post: "/v2/documents/1234/editions/5678/update-internal-note").to route_to("v2/internal_notes#update_internal_note", document_id: "1234", edition_id: "5678")
+        end
+      end
+
       describe "V2 Pre publication review controller" do
         it "routes 'v2/documents/:document_id/editions/:id/review' to 'v2/pre_publication_reviews#review'" do
           expect(get: "/v2/documents/1234/editions/5678/review").to route_to("v2/pre_publication_reviews#review", document_id: "1234", edition_id: "5678")

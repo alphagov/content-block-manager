@@ -143,11 +143,32 @@ end
 
 Then("I see the pre publication review page") do
   edition = V2::TimePeriodEdition.last
-  expect(current_path).to eq(review_v2_document_edition_pre_publication_reviews_path(
+  expect(current_path).to eq(v2_document_edition_pre_publication_review_path(
                                edition.document,
                                edition,
                              ))
   expect(page).to have_content("Review time period")
+end
+
+Then("I see the internal note page") do
+  edition = V2::TimePeriodEdition.last
+  expect(current_path).to eq(v2_document_edition_internal_note_path(
+                               edition.document,
+                               edition,
+                             ))
+  expect(page).to have_content("Add an internal note")
+end
+
+And("I see the existing internal note") do
+  expect(page).to have_content("Internal note to GDS editors")
+end
+
+Then("I fill out the internal note page") do
+  fill_in "edition[internal_change_note]", with: "Internal note to GDS editors"
+end
+
+Then("I remove the internal note") do
+  fill_in "edition[internal_change_note]", with: ""
 end
 
 Given("I am on the edit date range page") do

@@ -280,17 +280,39 @@ RSpec.describe "V2 time period editions", type: :request do
     end
 
     context "when the edition has an associated date range" do
-      let(:edition_with_date_range) { create(:v2_time_period_edition, date_range: build(:v2_time_period_date_range), lead_organisation_id: lead_organisation.id) }
+      let(:document) { create(:v2_document) }
+      let(:edition_with_date_range) { create(:v2_time_period_edition, date_range: build(:v2_time_period_date_range), lead_organisation_id: lead_organisation.id, document: document) }
 
       before do
         allow(Organisation).to receive(:find).and_return(lead_organisation)
       end
 
-      it "redirects to the pre publication review page with a success message" do
-        put v2_document_edition_path(edition_with_date_range.document, edition_with_date_range), params: { edition: updated_params }
-        expect(response).to redirect_to(review_v2_document_edition_pre_publication_reviews_path(edition_with_date_range.document, edition_with_date_range))
-        follow_redirect!
-        expect(response.body).to include(I18n.t("v2.time_period_edition.update.success"))
+      context "when the edition is a first edition" do
+        before do
+          allow(V2::Document).to receive(:find).with(document.id.to_s).and_return(document)
+          allow(document).to receive(:is_new_block?).and_return(true)
+        end
+
+        it "redirects to the review path with the update success message" do
+          put v2_document_edition_path(edition_with_date_range.document, edition_with_date_range), params: { edition: updated_params }
+          expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(edition_with_date_range.document, edition_with_date_range))
+          follow_redirect!
+          expect(response.body).to include(I18n.t("v2.time_period_edition.update.success"))
+        end
+      end
+
+      context "when the edition is not a first edition" do
+        before do
+          allow(V2::Document).to receive(:find).with(document.id.to_s).and_return(document)
+          allow(document).to receive(:is_new_block?).and_return(false)
+        end
+
+        it "redirects to the internal note path with the update success message" do
+          put v2_document_edition_path(edition_with_date_range.document, edition_with_date_range), params: { edition: updated_params }
+          expect(response).to redirect_to(v2_document_edition_internal_note_path(edition_with_date_range.document, edition_with_date_range))
+          follow_redirect!
+          expect(response.body).to include(I18n.t("v2.time_period_edition.update.success"))
+        end
       end
     end
 

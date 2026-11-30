@@ -4,7 +4,7 @@ module V2
     helper_method :page_title
 
     def review
-      render "review"
+      render "v2/editions/workflow/review"
     end
 
     def complete_workflow
@@ -13,7 +13,7 @@ module V2
           "v2.edition.pre_publication_review.errors.confirm",
         )
 
-        return render "v2/pre_publication_reviews/review", status: :unprocessable_content
+        return render "v2/editions/workflow/review", status: :unprocessable_content
       end
 
       completion = V2::WorkflowCompletionService.new(@edition, "publish").call
@@ -22,14 +22,6 @@ module V2
     end
 
   private
-
-    def set_edition
-      @edition = V2::Edition.find(params[:edition_id])
-    end
-
-    def set_document
-      @document = V2::Document.find(params[:document_id])
-    end
 
     def page_title
       block_name = @edition.document.block_type.humanize.downcase

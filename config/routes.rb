@@ -50,20 +50,19 @@ Rails.application.routes.draw do
   end
 
   namespace :v2 do
-    concern :reviewable do
-      resources :pre_publication_reviews, path: "", only: [] do
-        collection do
-          get "review", to: "pre_publication_reviews#review", as: :review
-          post "complete-workflow", to: "pre_publication_reviews#complete_workflow", as: :complete_workflow
-        end
-      end
+    concern :has_workflow do
+      get "/internal-note", to: "internal_notes#internal_note", as: :internal_note
+      post "/update-internal-note", to: "internal_notes#update_internal_note", as: :update_internal_note
+
+      get "/review", to: "pre_publication_reviews#review", as: :pre_publication_review
+      post "/complete-workflow", to: "pre_publication_reviews#complete_workflow", as: :complete_workflow
     end
 
     resources :time_period_editions, only: %i[new create]
 
     resources :documents, only: %i[index show new create] do
       constraints EditionTypeConstraints.new("V2::TimePeriodEdition") do
-        resources :editions, only: %i[new create edit update], controller: "time_period_editions", concerns: :reviewable do
+        resources :editions, only: %i[new create edit update], controller: "time_period_editions", concerns: :has_workflow do
           resource :time_period_date_range, only: %i[edit update], as: "date_range", path: "date-range", controller: "time_period_date_ranges"
         end
       end

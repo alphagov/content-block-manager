@@ -18,7 +18,7 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
 
       it "renders the review page" do
         expect(response).to have_http_status(:ok)
-        expect(response).to render_template("v2/pre_publication_reviews/review")
+        expect(response).to render_template("v2/editions/workflow/review")
       end
 
       it "renders the correct page title from the helper method" do
@@ -27,7 +27,7 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
     end
 
     context "when the edition does not exist" do
-      let(:request_url) { "/v2/documents/#{document.id}/invalid_id/pre-publication-reviews/new" }
+      let(:request_url) { "/v2/documents/#{document.id}/editions/invalid_id/review" }
 
       it "responds with a 404 Not Found" do
         get request_url
@@ -36,7 +36,7 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
     end
   end
 
-  describe "POST /v2/documents/:document_id/editions/:edition_id/complete_workflow" do
+  describe "POST /v2/documents/:document_id/editions/:edition_id/complete-workflow" do
     context "when the confirmation checkbox is checked" do
       let(:valid_params) { { edition: { has_checked_content: "1" } } }
       let(:workflow_service_mock) { instance_double(V2::WorkflowCompletionService) }
@@ -54,7 +54,7 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
         end
 
         it "redirects to the completion path with a flash message" do
-          post complete_workflow_v2_document_edition_pre_publication_reviews_path(document_id: document.id, edition_id: edition.id, params: valid_params)
+          post v2_document_edition_complete_workflow_path(document_id: document.id, edition_id: edition.id, params: valid_params)
 
           expect(response).to redirect_to("/completion-path")
           expect(flash[:foo]).to eq("bar")
@@ -64,11 +64,11 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
 
     context "when the confirmation checkbox is NOT checked" do
       it "does not publish the edition and re-renders with a validation error" do
-        post complete_workflow_v2_document_edition_pre_publication_reviews_path(document_id: document.id, edition_id: edition.id)
+        post v2_document_edition_complete_workflow_path(document_id: document.id, edition_id: edition.id)
 
         expect(edition.reload).to be_draft
         expect(response).to have_http_status(:unprocessable_content)
-        expect(response).to render_template("v2/pre_publication_reviews/review")
+        expect(response).to render_template("v2/editions/workflow/review")
 
         expect(response.body).to include("There is a problem")
         expect(response.body).to include(

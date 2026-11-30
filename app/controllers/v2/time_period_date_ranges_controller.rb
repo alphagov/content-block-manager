@@ -12,7 +12,7 @@ module V2
         notice_key = has_associated_date_range ? "update.success" : "create.success"
         flash[:success] = I18n.t("v2.time_period_edition.#{notice_key}")
 
-        redirect_to review_v2_document_edition_pre_publication_reviews_path(@document, @edition)
+        redirect_to initial_or_subsequent_edition_workflow_path
       else
         @error_summary_errors = @edition.errors.map do |error|
           {
@@ -25,14 +25,6 @@ module V2
     end
 
   private
-
-    def set_edition
-      @edition = V2::TimePeriodEdition.find(params[:edition_id])
-    end
-
-    def set_document
-      @document = V2::Document.find(params[:document_id])
-    end
 
     def populate_existing_date_range
       previous = @document&.latest_published_edition&.date_range.dup
