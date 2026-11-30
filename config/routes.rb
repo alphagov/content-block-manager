@@ -54,6 +54,9 @@ Rails.application.routes.draw do
       get "/internal-note", to: "internal_notes#internal_note", as: :internal_note
       post "/update-internal-note", to: "internal_notes#update_internal_note", as: :update_internal_note
 
+      get "/change-note", to: "change_notes#change_note", as: :change_note
+      post "/update-change-note", to: "change_notes#update_change_note", as: :update_change_note
+
       get "/review", to: "pre_publication_reviews#review", as: :pre_publication_review
       post "/complete-workflow", to: "pre_publication_reviews#complete_workflow", as: :complete_workflow
     end
