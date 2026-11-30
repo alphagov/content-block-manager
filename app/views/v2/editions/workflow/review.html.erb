@@ -24,6 +24,14 @@
       <%= render(
             Edition::Show::V2::TimePeriodDateRangeSummaryCardComponent.new(edition: @edition),
           ) %>
+
+      <% unless @document.is_new_block? %>
+        <%= render(
+              Edition::Show::V2::NotesSummaryCardComponent.new(
+                edition: @edition,
+                ),
+              ) %>
+      <% end %>
     </div>
   </div>
 

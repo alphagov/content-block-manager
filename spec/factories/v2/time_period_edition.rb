@@ -6,4 +6,8 @@ FactoryBot.define do
     lead_organisation_id { SecureRandom.uuid }
     creator { association :user }
   end
+
+  trait :published do
+    state { "published" }
+  end
 end

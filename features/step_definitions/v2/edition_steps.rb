@@ -54,6 +54,10 @@ And("I see that the internal note has been saved") do
   expect(page).to have_content(I18n.t("v2.edition.internal_note.saved"))
 end
 
+And("I see that the internal note has been removed") do
+  expect(page).to have_content(I18n.t("v2.edition.internal_note.removed"))
+end
+
 And("I see that the internal note has been left blank") do
   expect(page).to have_content(I18n.t("v2.edition.internal_note.blank"))
 end
@@ -64,6 +68,27 @@ end
 
 When("a Time Period Edition exists") do
   @time_period_edition = FactoryBot.create(:v2_time_period_edition)
+  @document = @time_period_edition.document
+  organisation = Organisation.all&.find { |org| org.name == "Ministry of Example" }
+
+  @time_period_edition.update!(
+    title: initial_details.title,
+    description: initial_details.description,
+    lead_organisation_id: organisation.id,
+    instructions_to_publishers: initial_details.instructions_to_publishers,
+    date_range: FactoryBot.build(:v2_time_period_date_range, start: initial_details.date_range[:start], end: initial_details.date_range[:end]),
+  )
+  puts "Created Time Period Edition with ID: #{@time_period_edition.id}"
+end
+
+When("a Time Period Edition exists with a previous published edition") do
+  @document = FactoryBot.create(:v2_document)
+
+  @previous_time_period_edition = FactoryBot.create(:v2_time_period_edition, :published, document: @document)
+  puts "Created Time Period Edition with ID: #{@previous_time_period_edition.id}"
+
+  @time_period_edition = FactoryBot.create(:v2_time_period_edition, document: @document)
+
   organisation = Organisation.all&.find { |org| org.name == "Ministry of Example" }
 
   @time_period_edition.update!(

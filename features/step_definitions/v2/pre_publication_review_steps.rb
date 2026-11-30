@@ -24,3 +24,18 @@ And("I see a notice that the update was successful") do
     expect(page).to have_content(I18n.t("v2.time_period_edition.update.success"))
   end
 end
+
+And("I see that the internal note is present on the review page") do
+  within(".govuk-summary-card", text: "Notes") do
+    expect(page).to have_selector(".govuk-summary-list__key", text: "Internal note")
+    expect(page).to have_selector(".govuk-summary-list__value", text: "Internal note to GDS editors")
+  end
+end
+
+When("I follow the link to edit the internal note") do
+  within(".govuk-summary-card", text: "Notes") do
+    within(".govuk-summary-card__content", text: "Internal note") do
+      click_link("Edit")
+    end
+  end
+end
