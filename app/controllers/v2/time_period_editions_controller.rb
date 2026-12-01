@@ -12,6 +12,8 @@ module V2
 
       @context = I18n.t("v2.time_period_edition.new.context")
       @title = I18n.t("v2.time_period_edition.new.title")
+
+      render "v2/editions/new"
     end
 
     def create
@@ -30,7 +32,7 @@ module V2
           @edition,
         )
       else
-        render :new, status: :unprocessable_content
+        render "v2/editions/new", status: :unprocessable_content
       end
     end
 
@@ -42,6 +44,8 @@ module V2
 
       @context = I18n.t("v2.time_period_edition.edit.context")
       @title = I18n.t("v2.time_period_edition.edit.title")
+
+      render "v2/editions/edit"
     end
 
     def update
@@ -56,9 +60,10 @@ module V2
           redirect_to initial_or_subsequent_edition_workflow_path
         end
       else
-        render :edit, status: :unprocessable_content
         @context = I18n.t("v2.time_period_edition.new.context")
         @title = I18n.t("v2.time_period_edition.new.title")
+
+        render "v2/editions/edit", status: :unprocessable_content
       end
     end
 

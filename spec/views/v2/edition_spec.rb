@@ -1,4 +1,4 @@
-RSpec.describe "v2/time_period_editions/new", type: :view do
+RSpec.describe "v2/editions/new", type: :view do
   describe "when rendering the new template" do
     let(:edition) { create(:v2_time_period_edition) }
 

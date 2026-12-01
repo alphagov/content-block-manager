@@ -7,4 +7,4 @@
   } %>
 <% end %>
 
-<%= render "form", url: document_id_in_params? ? v2_document_editions_path(@document) : polymorphic_path(@edition.class), method: :post %>
+<%= render "v2/editions/form", url: document_id_in_params? ? v2_document_editions_path(@document) : polymorphic_path(@edition.class), method: :post %>
