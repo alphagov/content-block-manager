@@ -470,6 +470,10 @@ Then(/^I am on the accessibility statement page$/) do
   expect(page).to have_current_path(accessibility_statement_path)
 end
 
+When("I visit the Change Note page") do
+  visit v2_document_edition_change_note_path(@document, @time_period_edition)
+end
+
 And(/^I see the heading "Accessibility statement"$/) do
   expect(page).to have_selector("h1", text: "Accessibility statement")
 end

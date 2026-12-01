@@ -40,10 +40,10 @@ RSpec.describe "V2::InternalNotes", type: :request do
     context "when the text box is populated" do
       let(:valid_params) { { edition: { internal_change_note: "An internal change note" } } }
 
-      it "stores the internal note, and redirects to the pre-publication review page with a success flash" do
+      it "stores the internal note, and redirects to the change note page with a success flash" do
         post v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
 
-        expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/review")
+        expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/change-note")
         expect(flash[:success]).to eq("Internal note saved")
         expect(edition.reload.internal_change_note).to eq("An internal change note")
       end
@@ -58,10 +58,10 @@ RSpec.describe "V2::InternalNotes", type: :request do
           edition.save
         end
 
-        it "redirects to the pre-publication review page with a 'removed' flash" do
+        it "redirects to the change note page with a 'removed' flash" do
           post v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
 
-          expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/review")
+          expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/change-note")
           expect(flash[:success]).to eq("Internal note removed")
           expect(edition.reload.internal_change_note).to be_nil
         end
@@ -72,10 +72,10 @@ RSpec.describe "V2::InternalNotes", type: :request do
           edition.update!(internal_change_note: nil)
         end
 
-        it "redirects to the pre-publication review page with a 'left blank' flash" do
+        it "redirects to the pre-publication change note page with a 'left blank' flash" do
           post v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
 
-          expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/review")
+          expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/change-note")
           expect(flash[:success]).to eq("Internal note left blank")
           expect(edition.reload.internal_change_note).to be_nil
         end

@@ -62,6 +62,10 @@ And("I see that the internal note has been left blank") do
   expect(page).to have_content(I18n.t("v2.edition.internal_note.blank"))
 end
 
+And("I see that the change note has been saved") do
+  expect(page).to have_content(I18n.t("v2.edition.change_note.saved"))
+end
+
 Then("I see that the Edition was updated successfully") do
   expect(page).to have_content(I18n.t("v2.time_period_edition.update.success"))
 end
