@@ -30,6 +30,8 @@ Feature: Create Time Period Edition
     Then I see the pre publication review page
     And I see that the change note has been saved
     And I see that the internal note is present on the review page
+    And I see that the change has been recorded as major
+    And I see that the change note is present on the review page
     And I see that the document's edition and date range have been updated with the details that I entered
     Then I confirm that the block details are correct and continue
     And I see that the internal note is present on the timeline
@@ -43,10 +45,13 @@ Feature: Create Time Period Edition
     And I see that the internal note has been left blank
 
   Scenario: Editor can choose not to leave a change note
-    When I visit the Change Note page
+    When I progress to the change note page
     And I select that I am making a minor change
     And I save and continue
     Then I see the pre publication review page
+    And I see that the change has been recorded as minor
+    And I see that no change note is present on the review page
+
   Scenario: Editor can navigate back to the document show page
     When I click the back link
     Then I see the Show page for "New Time Period Edition"

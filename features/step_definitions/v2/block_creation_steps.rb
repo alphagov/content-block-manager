@@ -192,8 +192,16 @@ Then("I fill out the change note textarea") do
   fill_in "edition[change_note]", with: "Change note for external users"
 end
 
+Then("I update the change note") do
+  fill_in "edition[change_note]", with: "Updated change note"
+end
+
 And("I see the existing change note") do
   expect(page).to have_content("Change note for external users")
+end
+
+And("I see the updated change note") do
+  expect(page).to have_content("Updated change note")
 end
 
 Given("I am on the edit date range page") do
