@@ -90,6 +90,50 @@ RSpec.describe V2::Document, type: :model do
     end
   end
 
+  describe "sluggable_string and content_id_alias (set by the first edition's title)" do
+    let(:user) { create(:user) }
+    let(:organisation_id) { "bcd239a4-68bd-402a-963f-b8647a4c8e46" }
+
+    let(:document_1) do
+      V2::TimePeriodEdition.new(
+        title: "First Edition Title",
+        creator: user,
+        lead_organisation_id: organisation_id,
+        document: V2::Document.new(block_type: "time_period"),
+      ).tap(&:save!)
+       .document
+    end
+
+    it "uses the first edition's title to set both properties" do
+      aggregate_failures do
+        expect(document_1.sluggable_string).to eq("First Edition Title")
+        expect(document_1.content_id_alias).to eq("first-edition-title")
+      end
+    end
+
+    context "when a first edition reuses a title previously used in a first edition" do
+      before { document_1 }
+
+      let(:document_2) do
+        V2::Edition.new(
+          title: "First Edition Title",
+          creator: user,
+          lead_organisation_id: organisation_id,
+          document: V2::Document.new(block_type: "time_period"),
+        ).tap(&:save!)
+         .document
+      end
+
+      it "reuses the edition's title in the sluggable_string" do
+        expect(document_2.sluggable_string).to eq("First Edition Title")
+      end
+
+      it "sets a unique version of the content_id_alias" do
+        expect(document_2.content_id_alias).to eq("first-edition-title--2")
+      end
+    end
+  end
+
   describe "callbacks" do
     describe "generate_content_id" do
       it "generates a UUID for content_id before validation on create" do
