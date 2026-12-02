@@ -120,7 +120,7 @@ When("I should be taken to the scheduled confirmation page") do
   assert_text I18n.t(
     "edition.confirmation_page.scheduled.banner",
     block_type: "Pension",
-    date: I18n.l(edition.scheduled_publication, format: :long_ordinal),
+    date: I18n.l(edition.scheduled_for_publication_at, format: :long_ordinal),
   ).squish
   assert_text I18n.t("edition.confirmation_page.scheduled.detail")
 

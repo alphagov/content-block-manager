@@ -5,7 +5,7 @@ RSpec.describe Edition::Show::PublicationDetailsSummaryCardComponent, type: :com
     create(
       :edition,
       :pension,
-      scheduled_publication:,
+      scheduled_for_publication_at:,
     )
   end
 
@@ -21,7 +21,7 @@ RSpec.describe Edition::Show::PublicationDetailsSummaryCardComponent, type: :com
       allow(Version).to receive(:increment_for_edition)
     end
 
-    let(:scheduled_publication) { 2.days.from_now }
+    let(:scheduled_for_publication_at) { 2.days.from_now }
 
     it "shows the scheduled date time" do
       edition.schedule!
@@ -33,12 +33,12 @@ RSpec.describe Edition::Show::PublicationDetailsSummaryCardComponent, type: :com
       expect(page).to have_css ".govuk-summary-card__action a[href='#{workflow_path(id: edition.id, step: :schedule_publishing)}']"
 
       expect(page).to have_css ".govuk-summary-list__key", text: "Scheduled date and time"
-      expect(page).to have_css ".govuk-summary-list__value", text: I18n.l(scheduled_publication, format: :long_ordinal)
+      expect(page).to have_css ".govuk-summary-list__value", text: I18n.l(scheduled_for_publication_at, format: :long_ordinal)
     end
   end
 
   describe "when the content block is being updated and published immediately" do
-    let(:scheduled_publication) { nil }
+    let(:scheduled_for_publication_at) { nil }
 
     it "shows a publish now row" do
       render_inline component

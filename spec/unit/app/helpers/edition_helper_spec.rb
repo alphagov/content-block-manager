@@ -5,7 +5,7 @@ RSpec.describe EditionHelper, type: :helper do
   let(:edition) do
     build(:edition,
           updated_at: Time.zone.now - 2.days,
-          scheduled_publication: Time.zone.now + 3.days)
+          scheduled_for_publication_at: Time.zone.now + 3.days)
   end
 
   describe "#updated_date" do
@@ -22,11 +22,11 @@ RSpec.describe EditionHelper, type: :helper do
   end
 
   describe "#scheduled_date" do
-    it "calls the time tag helper with the `scheduled_publication` value of the edition" do
+    it "calls the time tag helper with the `scheduled_for_publication_at` value of the edition" do
       allow(tag).to receive(:time).with(
-        edition.scheduled_publication.to_fs(:long_ordinal_with_at),
+        edition.scheduled_for_publication_at.to_fs(:long_ordinal_with_at),
         class: "date",
-        datetime: edition.scheduled_publication.iso8601,
+        datetime: edition.scheduled_for_publication_at.iso8601,
         lang: "en",
       ).and_return("STUB")
 
@@ -56,7 +56,7 @@ RSpec.describe EditionHelper, type: :helper do
   describe "#current_state_label" do
     Edition.new.available_states.each do |state|
       context "when the Edition has a the '#{state}' state" do
-        let(:edition) { build(:edition, state: state, scheduled_publication: Time.zone.now) }
+        let(:edition) { build(:edition, state: state, scheduled_for_publication_at: Time.zone.now) }
 
         it "should return a string label" do
           expect { current_state_label(edition) }.not_to raise_error

@@ -29,7 +29,7 @@ private
     host_content_items.each do |host_content_item|
       PublishIntentWorker.perform_async(
         host_content_item.base_path,
-        edition.scheduled_publication.to_s,
+        edition.scheduled_for_publication_at.to_s,
       )
     end
   end

@@ -8,7 +8,7 @@ class SchedulePublishingWorker < WorkerBase
 
   class << self
     def queue(edition)
-      perform_at(edition.scheduled_publication, edition.id)
+      perform_at(edition.scheduled_for_publication_at, edition.id)
     end
 
     def dequeue(edition)

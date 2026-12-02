@@ -531,10 +531,46 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
       version.state = "scheduled"
     end
 
-    context "when scheduled_publication is present in DomainEvent" do
+    context "when scheduled_for_publication_at is present in the DomainEvent metadata" do
       before do
-        edition.scheduled_publication = nil
-        allow_any_instance_of(DomainEvent).to receive(:metadata).and_return({ "scheduled_publication" => Time.zone.parse("2026-01-01 13:05").to_fs(:long_ordinal_with_at) })
+        edition.scheduled_for_publication_at = nil
+        domain_event.metadata = {
+          "scheduled_for_publication_at" => "2026-01-01T13:05:00.000Z",
+          "scheduled_publication" => "2025-06-30T09:00:00.000Z",
+        }
+      end
+
+      it "uses it in preference to the legacy key" do
+        render_inline component
+
+        expect(page).to have_css(".timeline__title") do
+          expect(page).to have_content(
+            I18n.t("timeline_item.title.scheduled", datetime_string: "on 1 January 2026 at 1:05pm"),
+          )
+        end
+      end
+    end
+
+    context "when only the legacy scheduled_publication key is present in the DomainEvent metadata" do
+      before do
+        edition.scheduled_for_publication_at = nil
+        domain_event.metadata = { "scheduled_publication" => "2026-01-01T13:05:00.000Z" }
+      end
+
+      it "sets the #title to be 'Scheduled for publishing {string}' using the legacy key" do
+        render_inline component
+
+        expect(page).to have_css(".timeline__title") do
+          expect(page).to have_content(
+            I18n.t("timeline_item.title.scheduled", datetime_string: "on 1 January 2026 at 1:05pm"),
+          )
+        end
+      end
+    end
+
+    context "when scheduled_for_publication_at is present in the Edition" do
+      before do
+        edition.scheduled_for_publication_at = Time.zone.parse("2026-01-01 13:05")
       end
 
       it "sets the #title to be 'Scheduled for publishing {string}'" do
@@ -548,27 +584,10 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
       end
     end
 
-    context "when scheduled_publication is present in the Edition" do
+    context "when scheduled_for_publication_at is not present" do
       before do
-        edition.scheduled_publication = Time.zone.parse("2026-01-01 13:05")
-      end
-
-      it "sets the #title to be 'Scheduled for publishing {string}'" do
-        render_inline component
-
-        expect(page).to have_css(".timeline__title") do
-          expect(page).to have_content(
-            I18n.t("timeline_item.title.scheduled", datetime_string: "on 1 January 2026 at 1:05pm"),
-          )
-        end
-      end
-    end
-
-    context "when scheduled_publication is not present" do
-      before do
-        edition.scheduled_publication = nil
-        edition.scheduled_publication = nil
-        allow_any_instance_of(DomainEvent).to receive(:metadata).and_return({})
+        edition.scheduled_for_publication_at = nil
+        domain_event.metadata = {}
       end
 
       it "sets the #title to be 'Scheduled for publishing'" do

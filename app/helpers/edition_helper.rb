@@ -10,9 +10,9 @@ module EditionHelper
 
   def scheduled_date(edition)
     tag.time(
-      edition.scheduled_publication.to_fs(:long_ordinal_with_at),
+      edition.scheduled_for_publication_at.to_fs(:long_ordinal_with_at),
       class: "date",
-      datetime: edition.scheduled_publication.iso8601,
+      datetime: edition.scheduled_for_publication_at.iso8601,
       lang: "en",
     )
   end

@@ -54,11 +54,11 @@ RSpec.describe Shared::SchedulePublishingComponent, type: :component do
     let(:params) do
       {
         "scheduled_at" => {
-          "scheduled_publication(1i)" => "2022",
-          "scheduled_publication(2i)" => "2",
-          "scheduled_publication(3i)" => "3",
-          "scheduled_publication(4i)" => "1",
-          "scheduled_publication(5i)" => "2",
+          "scheduled_for_publication_at(1i)" => "2022",
+          "scheduled_for_publication_at(2i)" => "2",
+          "scheduled_for_publication_at(3i)" => "3",
+          "scheduled_for_publication_at(4i)" => "1",
+          "scheduled_for_publication_at(5i)" => "2",
         },
       }
     end
@@ -66,28 +66,28 @@ RSpec.describe Shared::SchedulePublishingComponent, type: :component do
     it "prepopulates the date fields" do
       render_inline(component)
 
-      expect(page).to have_css "input[name='scheduled_at[scheduled_publication(1i)]'][value='#{params['scheduled_at']['scheduled_publication(1i)']}']"
-      expect(page).to have_css "input[name='scheduled_at[scheduled_publication(2i)]'][value='#{params['scheduled_at']['scheduled_publication(2i)']}']"
-      expect(page).to have_css "input[name='scheduled_at[scheduled_publication(3i)]'][value='#{params['scheduled_at']['scheduled_publication(3i)']}']"
+      expect(page).to have_css "input[name='scheduled_at[scheduled_for_publication_at(1i)]'][value='#{params['scheduled_at']['scheduled_for_publication_at(1i)']}']"
+      expect(page).to have_css "input[name='scheduled_at[scheduled_for_publication_at(2i)]'][value='#{params['scheduled_at']['scheduled_for_publication_at(2i)']}']"
+      expect(page).to have_css "input[name='scheduled_at[scheduled_for_publication_at(3i)]'][value='#{params['scheduled_at']['scheduled_for_publication_at(3i)']}']"
 
-      expect(page).to have_css "select[name='scheduled_at[scheduled_publication(4i)]'] option[value='0#{params['scheduled_at']['scheduled_publication(4i)']}'][selected='selected']"
-      expect(page).to have_css "select[name='scheduled_at[scheduled_publication(5i)]'] option[value='0#{params['scheduled_at']['scheduled_publication(5i)']}'][selected='selected']"
+      expect(page).to have_css "select[name='scheduled_at[scheduled_for_publication_at(4i)]'] option[value='0#{params['scheduled_at']['scheduled_for_publication_at(4i)']}'][selected='selected']"
+      expect(page).to have_css "select[name='scheduled_at[scheduled_for_publication_at(5i)]'] option[value='0#{params['scheduled_at']['scheduled_for_publication_at(5i)']}'][selected='selected']"
     end
   end
 
   describe "when the params have date attributes set" do
-    let(:scheduled_publication) { Time.zone.now + 1.month }
-    let(:edition) { create(:edition, :pension, document: document, scheduled_publication:) }
+    let(:scheduled_for_publication_at) { Time.zone.now + 1.month }
+    let(:edition) { create(:edition, :pension, document: document, scheduled_for_publication_at:) }
 
     it "prepopulates the date fields" do
       render_inline(component)
 
-      expect(page).to have_css "input[name='scheduled_at[scheduled_publication(1i)]'][value='#{scheduled_publication.year}']"
-      expect(page).to have_css "input[name='scheduled_at[scheduled_publication(2i)]'][value='#{scheduled_publication.month}']"
-      expect(page).to have_css "input[name='scheduled_at[scheduled_publication(3i)]'][value='#{scheduled_publication.day}']"
+      expect(page).to have_css "input[name='scheduled_at[scheduled_for_publication_at(1i)]'][value='#{scheduled_for_publication_at.year}']"
+      expect(page).to have_css "input[name='scheduled_at[scheduled_for_publication_at(2i)]'][value='#{scheduled_for_publication_at.month}']"
+      expect(page).to have_css "input[name='scheduled_at[scheduled_for_publication_at(3i)]'][value='#{scheduled_for_publication_at.day}']"
 
-      expect(page).to have_css "select[name='scheduled_at[scheduled_publication(4i)]'] option[value='#{scheduled_publication.hour}'][selected='selected']"
-      expect(page).to have_css "select[name='scheduled_at[scheduled_publication(5i)]'] option[value='#{scheduled_publication.min}'][selected='selected']"
+      expect(page).to have_css "select[name='scheduled_at[scheduled_for_publication_at(4i)]'] option[value='#{scheduled_for_publication_at.hour}'][selected='selected']"
+      expect(page).to have_css "select[name='scheduled_at[scheduled_for_publication_at(5i)]'] option[value='#{scheduled_for_publication_at.min}'][selected='selected']"
     end
   end
 

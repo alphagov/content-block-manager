@@ -14,7 +14,7 @@ RSpec.describe Document::Show::SummaryListComponent, type: :component do
       details: { foo: "bar", something: "else", "embedded" => { "something" => { "is" => "here" } } },
       creator: build(:user),
       lead_organisation_id: organisation.id,
-      scheduled_publication: Time.zone.now,
+      scheduled_for_publication_at: Time.zone.now,
       state: "published",
       updated_at: 1.day.ago,
       document: document,
@@ -114,7 +114,7 @@ RSpec.describe Document::Show::SummaryListComponent, type: :component do
     describe "when edition is scheduled" do
       before do
         edition.state = "scheduled"
-        edition.scheduled_publication = Time.zone.parse("3000-01-01 14:00")
+        edition.scheduled_for_publication_at = Time.zone.parse("3000-01-01 14:00")
       end
 
       it "displays scheduled status with edit link" do

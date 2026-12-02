@@ -1,6 +1,11 @@
 RSpec.describe Edition, type: :model do
   it { is_expected.to have_many(:domain_events) }
 
+  it "does not expose the legacy scheduled_publication column" do
+    expect(Edition.column_names).not_to include("scheduled_publication")
+    expect(Edition.new).not_to respond_to(:scheduled_publication)
+  end
+
   let(:new_content_id) { SecureRandom.uuid }
 
   let(:created_at) { Time.zone.local(2000, 12, 31, 23, 59, 59).utc }
@@ -716,12 +721,12 @@ RSpec.describe Edition, type: :model do
 
   describe "#is_scheduling?" do
     it "should return true if the edition is being scheduled" do
-      edition.scheduled_publication = Time.zone.now
+      edition.scheduled_for_publication_at = Time.zone.now
       expect(edition.is_scheduling?).to be true
     end
 
     it "should return false if the edition is not being scheduled" do
-      edition.scheduled_publication = nil
+      edition.scheduled_for_publication_at = nil
       expect(edition.is_scheduling?).to be false
     end
   end

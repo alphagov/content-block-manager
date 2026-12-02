@@ -5,11 +5,11 @@ RSpec.describe ConfirmationCopyPresenter do
   let(:presenter) { ConfirmationCopyPresenter.new(edition) }
 
   context "when the content block is scheduled" do
-    let(:edition) { build(:edition, :pension, scheduled_publication: Time.zone.now, state: :scheduled) }
+    let(:edition) { build(:edition, :pension, scheduled_for_publication_at: Time.zone.now, state: :scheduled) }
 
     describe "#for_panel" do
       it "should return the scheduled text" do
-        expect(presenter.for_panel).to eq("#{block_type} scheduled to publish on #{I18n.l(edition.scheduled_publication, format: :long_ordinal)}")
+        expect(presenter.for_panel).to eq("#{block_type} scheduled to publish on #{I18n.l(edition.scheduled_for_publication_at, format: :long_ordinal)}")
       end
     end
 

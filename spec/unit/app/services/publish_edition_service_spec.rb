@@ -109,7 +109,7 @@ RSpec.describe PublishEditionService do
     it "supersedes any previously scheduled editions" do
       scheduled_editions = create_list(:edition, 2,
                                        document:,
-                                       scheduled_publication: 7.days.from_now,
+                                       scheduled_for_publication_at: 7.days.from_now,
                                        lead_organisation_id: organisation.id,
                                        state: "scheduled")
 

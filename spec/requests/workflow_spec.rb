@@ -710,11 +710,11 @@ RSpec.describe "Workflow", type: :request do
         describe "when choosing to publish immediately" do
           it "redirects to the review step" do
             scheduled_at = {
-              "scheduled_publication(1i)": "",
-              "scheduled_publication(2i)": "",
-              "scheduled_publication(3i)": "",
-              "scheduled_publication(4i)": "",
-              "scheduled_publication(5i)": "",
+              "scheduled_for_publication_at(1i)": "",
+              "scheduled_for_publication_at(2i)": "",
+              "scheduled_for_publication_at(3i)": "",
+              "scheduled_for_publication_at(4i)": "",
+              "scheduled_for_publication_at(5i)": "",
             }
 
             put workflow_path(id: edition.id, step:),
@@ -732,11 +732,11 @@ RSpec.describe "Workflow", type: :request do
             date = Time.zone.now + 1.day
 
             scheduled_at = {
-              "scheduled_publication(1i)": date.year.to_s,
-              "scheduled_publication(2i)": date.month.to_s,
-              "scheduled_publication(3i)": date.day.to_s,
-              "scheduled_publication(4i)": date.hour.to_s,
-              "scheduled_publication(5i)": date.min.to_s,
+              "scheduled_for_publication_at(1i)": date.year.to_s,
+              "scheduled_for_publication_at(2i)": date.month.to_s,
+              "scheduled_for_publication_at(3i)": date.day.to_s,
+              "scheduled_for_publication_at(4i)": date.hour.to_s,
+              "scheduled_for_publication_at(5i)": date.min.to_s,
             }
 
             put workflow_path(id: edition.id, step:), params: {
@@ -849,11 +849,11 @@ def update_params(edition_id:, organisation_id:)
     id: edition_id,
     schedule_publishing: "schedule",
     scheduled_at: {
-      "scheduled_publication(3i)": "2",
-      "scheduled_publication(2i)": "9",
-      "scheduled_publication(1i)": "2024",
-      "scheduled_publication(4i)": "10",
-      "scheduled_publication(5i)": "05",
+      "scheduled_for_publication_at(3i)": "2",
+      "scheduled_for_publication_at(2i)": "9",
+      "scheduled_for_publication_at(1i)": "2024",
+      "scheduled_for_publication_at(4i)": "10",
+      "scheduled_for_publication_at(5i)": "05",
     },
     "edition": {
       creator: "1",

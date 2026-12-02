@@ -71,7 +71,7 @@ private
   end
 
   def scheduled_date_label
-    return unless edition.scheduled_publication && !edition.published?
+    return unless edition.scheduled_for_publication_at && !edition.published?
 
     {
       field: "Scheduled publication date",
