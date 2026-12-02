@@ -533,14 +533,10 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
 
     context "when scheduled_for_publication_at is present in the DomainEvent metadata" do
       before do
-        edition.scheduled_for_publication_at = nil
-        domain_event.metadata = {
-          "scheduled_for_publication_at" => "2026-01-01T13:05:00.000Z",
-          "scheduled_publication" => "2025-06-30T09:00:00.000Z",
-        }
+        domain_event.metadata = { "scheduled_for_publication_at" => "2026-01-01T13:05:00.000Z" }
       end
 
-      it "uses it in preference to the legacy key" do
+      it "sets the #title to be 'Scheduled for publishing {string}' from the key" do
         render_inline component
 
         expect(page).to have_css(".timeline__title") do
@@ -557,14 +553,13 @@ RSpec.describe Document::Show::DocumentTimeline::TimelineItemComponent, type: :c
         domain_event.metadata = { "scheduled_publication" => "2026-01-01T13:05:00.000Z" }
       end
 
-      it "sets the #title to be 'Scheduled for publishing {string}' using the legacy key" do
+      it "ignores the legacy key as all content is now migrated to the new key" do
         render_inline component
 
-        expect(page).to have_css(".timeline__title") do
-          expect(page).to have_content(
-            I18n.t("timeline_item.title.scheduled", datetime_string: "on 1 January 2026 at 1:05pm"),
-          )
-        end
+        expect(page).to have_css(
+          ".timeline__title",
+          exact_text: I18n.t("timeline_item.title.scheduled", datetime_string: ""),
+        )
       end
     end
 

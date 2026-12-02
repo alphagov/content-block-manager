@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_26_123241) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_26_131441) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -64,7 +64,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_26_123241) do
     t.uuid "lead_organisation_id"
     t.boolean "major_change"
     t.datetime "scheduled_for_publication_at"
-    t.datetime "scheduled_publication"
     t.text "state", default: "draft", null: false
     t.text "title", default: "", null: false
     t.datetime "updated_at", null: false
