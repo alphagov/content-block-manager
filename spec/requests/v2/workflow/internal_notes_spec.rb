@@ -36,12 +36,12 @@ RSpec.describe "V2::InternalNotes", type: :request do
     end
   end
 
-  describe "POST /v2/documents/:document_id/editions/:edition_id/update-internal-note" do
+  describe "PATCH /v2/documents/:document_id/editions/:edition_id/update-internal-note" do
     context "when the text box is populated" do
       let(:valid_params) { { edition: { internal_change_note: "An internal change note" } } }
 
       it "stores the internal note, and redirects to the change note page with a success flash" do
-        post v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
+        patch v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
 
         expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/change-note")
         expect(flash[:success]).to eq("Internal note saved")
@@ -59,7 +59,7 @@ RSpec.describe "V2::InternalNotes", type: :request do
         end
 
         it "redirects to the change note page with a 'removed' flash" do
-          post v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
+          patch v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
 
           expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/change-note")
           expect(flash[:success]).to eq("Internal note removed")
@@ -73,7 +73,7 @@ RSpec.describe "V2::InternalNotes", type: :request do
         end
 
         it "redirects to the pre-publication change note page with a 'left blank' flash" do
-          post v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
+          patch v2_document_edition_update_internal_note_path(document_id: document.id, edition_id: edition.id, params: valid_params)
 
           expect(response).to redirect_to("/v2/documents/#{document.id}/editions/#{edition.id}/change-note")
           expect(flash[:success]).to eq("Internal note left blank")

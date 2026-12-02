@@ -9,7 +9,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
     <%= form_with url: v2_document_edition_update_change_note_path(@document, @edition),
-                  method: :post,
+                  method: :patch,
                   id: "change_note",
                   data: data_attributes_for_forms_with_text_fields(edition: @edition) do %>
 

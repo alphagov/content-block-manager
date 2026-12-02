@@ -42,7 +42,7 @@ RSpec.describe "V2 time period editions routing", type: :routing do
         end
 
         it "routes 'v2/documents/:document_id/editions/:id/update-internal-note' to 'v2/internal_notes#update_internal_note'" do
-          expect(post: "/v2/documents/1234/editions/5678/update-internal-note").to route_to("v2/internal_notes#update_internal_note", document_id: "1234", edition_id: "5678")
+          expect(patch: "/v2/documents/1234/editions/5678/update-internal-note").to route_to("v2/internal_notes#update_internal_note", document_id: "1234", edition_id: "5678")
         end
       end
 
@@ -52,7 +52,7 @@ RSpec.describe "V2 time period editions routing", type: :routing do
         end
 
         it "routes 'v2/documents/:document_id/editions/:id/update-change-note' to 'v2/change_notes#update_change_note'" do
-          expect(post: "/v2/documents/1234/editions/5678/update-change-note").to route_to("v2/change_notes#update_change_note", document_id: "1234", edition_id: "5678")
+          expect(patch: "/v2/documents/1234/editions/5678/update-change-note").to route_to("v2/change_notes#update_change_note", document_id: "1234", edition_id: "5678")
         end
       end
 
