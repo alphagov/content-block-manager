@@ -96,6 +96,12 @@ RSpec.describe V2::Edition, type: :model do
         expect(edition).to be_valid
       end
     end
+
+    describe "title uniqueness validation" do
+      it "includes V2::Edition::ValidatesUniquenessOfTitle" do
+        expect(described_class).to include(V2::Edition::ValidatesUniquenessOfTitle)
+      end
+    end
   end
 
   describe "#to_details" do

@@ -4,6 +4,7 @@ module V2
     include ::Edition::HasAuthors
     include V2::Edition::Diffable
     include V2::Edition::StateMachine
+    include V2::Edition::ValidatesUniquenessOfTitle
 
     belongs_to :document, class_name: "V2::Document", foreign_key: :v2_document_id, inverse_of: :editions
 
