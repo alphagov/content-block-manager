@@ -159,6 +159,15 @@ Then("I see the internal note page") do
   expect(page).to have_content("Add an internal note")
 end
 
+Then("I see the change note page") do
+  edition = V2::TimePeriodEdition.last
+  expect(current_path).to eq(v2_document_edition_change_note_path(
+                               edition.document,
+                               edition,
+                             ))
+  expect(page).to have_content("Do you need to tell users the content has changed?")
+end
+
 And("I see the existing internal note") do
   expect(page).to have_content("Internal note to GDS editors")
 end
@@ -169,6 +178,30 @@ end
 
 Then("I remove the internal note") do
   fill_in "edition[internal_change_note]", with: ""
+end
+
+Then("I select that I am making a major change") do
+  choose "Yes - information has changed"
+end
+
+Then("I select that I am making a minor change") do
+  choose "No, I made minor edits only"
+end
+
+Then("I fill out the change note textarea") do
+  fill_in "edition[change_note]", with: "Change note for external users"
+end
+
+Then("I update the change note") do
+  fill_in "edition[change_note]", with: "Updated change note"
+end
+
+And("I see the existing change note") do
+  expect(page).to have_content("Change note for external users")
+end
+
+And("I see the updated change note") do
+  expect(page).to have_content("Updated change note")
 end
 
 Given("I am on the edit date range page") do

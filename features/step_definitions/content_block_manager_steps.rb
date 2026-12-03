@@ -470,6 +470,12 @@ Then(/^I am on the accessibility statement page$/) do
   expect(page).to have_current_path(accessibility_statement_path)
 end
 
+When("I progress to the change note page") do
+  3.times do
+    click_save_and_continue
+  end
+end
+
 And(/^I see the heading "Accessibility statement"$/) do
   expect(page).to have_selector("h1", text: "Accessibility statement")
 end

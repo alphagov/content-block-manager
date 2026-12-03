@@ -11,7 +11,7 @@ module V2
 
       @edition.update!(internal_change_note: edition_params[:internal_change_note].presence)
 
-      redirect_to v2_document_edition_pre_publication_review_path(@document, @edition)
+      redirect_to v2_document_edition_change_note_path(@document, @edition)
     end
 
   private

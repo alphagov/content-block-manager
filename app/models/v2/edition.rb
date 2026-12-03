@@ -9,6 +9,8 @@ module V2
 
     validates :title, presence: true
     validate :title_contains_alphanumeric_chars
+    validates :change_note, presence: true, if: :major_change?, on: :update_change_note
+    validates :major_change, inclusion: { in: [true, false], message: :inclusion }, on: :update_change_note
 
     before_validation :set_document_sluggable_string, on: :create
 

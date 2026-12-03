@@ -62,6 +62,10 @@ And("I see that the internal note has been left blank") do
   expect(page).to have_content(I18n.t("v2.edition.internal_note.blank"))
 end
 
+And("I see that the change note has been saved") do
+  expect(page).to have_content(I18n.t("v2.edition.change_note.saved"))
+end
+
 Then("I see that the Edition was updated successfully") do
   expect(page).to have_content(I18n.t("v2.time_period_edition.update.success"))
 end
@@ -97,6 +101,8 @@ When("a Time Period Edition exists with a previous published edition") do
     lead_organisation_id: organisation.id,
     instructions_to_publishers: initial_details.instructions_to_publishers,
     internal_change_note: "Internal note to GDS editors",
+    major_change: true,
+    change_note: "Change note for external users",
     date_range: FactoryBot.build(:v2_time_period_date_range, start: initial_details.date_range[:start], end: initial_details.date_range[:end]),
   )
   puts "Created Time Period Edition with ID: #{@time_period_edition.id}"
@@ -104,6 +110,11 @@ end
 
 And("that edition is published") do
   @time_period_edition.publish!
+end
+
+And("no change note has been set") do
+  @time_period_edition.assign_attributes(major_change: false, change_note: nil)
+  @time_period_edition.save!
 end
 
 And("a date range exists for that time period") do
