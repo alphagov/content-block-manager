@@ -7,6 +7,10 @@
   data: data_attributes_for_forms_with_text_fields(edition: @edition, block_type: @edition.document.block_type),
   ) do |f| %>
 
+  <% if @edition.errors[:title].include?(I18n.t("activerecord.errors.models.edition.title.not_unique")) %>
+    <%= hidden_field_tag "edition[accept_risk_of_duplicate_title]", "1" %>
+  <% end %>
+
   <p class="govuk-body">
     <%= I18n.t("edition.new.general_field_notice") %>
   </p>

@@ -12,6 +12,7 @@ module V2
         :change_note,
         :scheduled_for_publication_at,
         :title,
+        :accept_risk_of_duplicate_title,
       ).merge(creator: current_user)
     end
 
