@@ -4,7 +4,7 @@ FactoryBot.define do
 
     state { :draft }
 
-    association :document, factory: :v2_document
+    association :document, factory: :v2_document, strategy: :build, sluggable_string: nil
 
     lead_organisation_id { SecureRandom.uuid }
 
