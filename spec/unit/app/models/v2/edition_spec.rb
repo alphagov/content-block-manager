@@ -58,7 +58,7 @@ RSpec.describe V2::Edition, type: :model do
       it "is invalid when title contains only special characters" do
         edition = concrete_edition_class.new(title: "---", lead_organisation_id: SecureRandom.uuid, document:, creator:)
         edition.valid?
-        expect(edition.errors[:title]).to include("must contain at least one letter or number")
+        expect(edition.errors[:title]).to include("Title must contain at least one letter or number")
       end
     end
 
@@ -79,7 +79,7 @@ RSpec.describe V2::Edition, type: :model do
         it "is invalid when change_note is nil" do
           edition = concrete_edition_class.new(major_change: true, change_note: nil, title: "Valid title", lead_organisation_id: SecureRandom.uuid, document:, creator:)
           expect(edition.valid?(:update_change_note)).to be(false)
-          expect(edition.errors[:change_note]).to include("cannot be blank")
+          expect(edition.errors[:change_note]).to include("Change note cannot be blank")
         end
       end
     end
@@ -88,7 +88,7 @@ RSpec.describe V2::Edition, type: :model do
       it "is invalid when lead_organisation_id is blank" do
         edition = concrete_edition_class.new(title: "Valid Title", lead_organisation_id: nil, document:, creator:)
         edition.valid?
-        expect(edition.errors[:lead_organisation_id]).to include("cannot be blank")
+        expect(edition.errors[:lead_organisation_id]).to include("Lead organisation cannot be blank")
       end
 
       it "is valid when lead_organisation_id is present" do
