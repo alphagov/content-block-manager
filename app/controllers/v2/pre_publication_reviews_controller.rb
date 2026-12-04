@@ -1,7 +1,7 @@
 module V2
   class PrePublicationReviewsController < BaseController
     before_action :set_edition, :set_document
-    helper_method :page_title
+    helper_method :page_title, :back_link
 
     def review
       render "v2/editions/workflow/review"
@@ -23,6 +23,13 @@ module V2
 
   private
 
+    def back_link
+      if @document.is_new_block?
+        @edition.controller.final_step(@document, @edition)
+      else
+        v2_document_edition_change_note_path(@document, @edition)
+      end
+    end
     def page_title
       block_name = @edition.document.block_type.humanize.downcase
       "Review #{block_name}"
