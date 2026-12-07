@@ -111,6 +111,28 @@ RSpec.describe V2::Document, type: :model do
       end
     end
 
+    context "when saved with the 'editing_title' context, as by the controller" do
+      let(:document) { V2::Document.new(block_type: "time_period") }
+
+      before do
+        V2::TimePeriodEdition.new(
+          title: "First Edition Title",
+          creator: user,
+          lead_organisation_id: organisation_id,
+          document:,
+        ).save!(context: :editing_title)
+      end
+
+      it "sets the content_id_alias and embed_code from the title" do
+        document.reload
+
+        aggregate_failures do
+          expect(document.content_id_alias).to eq("first-edition-title")
+          expect(document.embed_code).to eq("{{embed:content_block_time_period:first-edition-title}}")
+        end
+      end
+    end
+
     context "when a first edition reuses a title previously used in a first edition" do
       before { document_1 }
 
@@ -130,6 +152,169 @@ RSpec.describe V2::Document, type: :model do
 
       it "sets a unique version of the content_id_alias" do
         expect(document_2.content_id_alias).to eq("first-edition-title--2")
+      end
+    end
+  end
+
+  describe "generation of a unique content_id_alias from the sluggable_string" do
+    def create_v2_document_with_alias(content_id_alias)
+      create(:v2_document, content_id_alias:)
+    end
+
+    def content_id_alias_for(sluggable_string)
+      described_class.new(sluggable_string:, block_type: "time_period")
+        .tap(&:valid?)
+        .content_id_alias
+    end
+
+    it "lowercases and hyphenates the sluggable_string" do
+      expect(content_id_alias_for("Current Tax Year")).to eq("current-tax-year")
+    end
+
+    it "removes punctuation (including '&') and transliterates accented characters" do
+      expect(content_id_alias_for("Café: rates & allowances!")).to eq("cafe-rates-allowances")
+    end
+
+    it "truncates the content_id_alias to 150 characters" do
+      expect(content_id_alias_for("a" * 200).length).to eq(150)
+    end
+
+    it "does not set a content_id_alias or embed_code when the sluggable_string is blank" do
+      document = described_class.new(sluggable_string: "", block_type: "time_period").tap(&:valid?)
+
+      expect(document.content_id_alias).to be_nil
+      expect(document.embed_code).to be_nil
+    end
+
+    it "does not set a content_id_alias or embed_code when the sluggable_string has no usable characters" do
+      document = described_class.new(sluggable_string: "!!!", block_type: "time_period").tap(&:valid?)
+
+      expect(document.content_id_alias).to be_nil
+      expect(document.embed_code).to be_nil
+    end
+
+    it "sets the content_id_alias and embed_code even when saving without validation" do
+      document = described_class.new(sluggable_string: "My Title", block_type: "time_period")
+      document.save!(validate: false)
+
+      expect(document.content_id_alias).to eq("my-title")
+      expect(document.embed_code).to eq("{{embed:content_block_time_period:my-title}}")
+    end
+
+    it "does not replace a content_id_alias which has already been set" do
+      document = described_class.new(
+        sluggable_string: "Current Tax Year",
+        content_id_alias: "a-preset-alias",
+        block_type: "time_period",
+      )
+      document.valid?
+
+      expect(document.content_id_alias).to eq("a-preset-alias")
+    end
+
+    context "when no other v2 document uses the content_id_alias" do
+      it "uses the content_id_alias without a suffix" do
+        expect(content_id_alias_for("My Title")).to eq("my-title")
+      end
+    end
+
+    context "when the content_id_alias is already used" do
+      before { create_v2_document_with_alias("my-title") }
+
+      it "adds the suffix '--2', treating the original as the first in the sequence" do
+        expect(content_id_alias_for("My Title")).to eq("my-title--2")
+      end
+    end
+
+    context "when the content_id_alias and its '--2' version are already used" do
+      before do
+        create_v2_document_with_alias("my-title")
+        create_v2_document_with_alias("my-title--2")
+      end
+
+      it "adds the suffix '--3'" do
+        expect(content_id_alias_for("My Title")).to eq("my-title--3")
+      end
+    end
+
+    context "when there are gaps in the sequence (e.g. some suffixed aliases were never used)" do
+      before do
+        create_v2_document_with_alias("my-title")
+        create_v2_document_with_alias("my-title--5")
+      end
+
+      it "adds a suffix one higher than the highest in use, rather than filling the gap" do
+        expect(content_id_alias_for("My Title")).to eq("my-title--6")
+      end
+    end
+
+    context "when the same title is used many times" do
+      it "keeps counting upwards, comparing the suffixes as numbers rather than text" do
+        content_id_aliases = 12.times.map do
+          create(:v2_document, sluggable_string: "Some news").content_id_alias
+        end
+
+        expect(content_id_aliases).to eq(%w[
+          some-news
+          some-news--2
+          some-news--3
+          some-news--4
+          some-news--5
+          some-news--6
+          some-news--7
+          some-news--8
+          some-news--9
+          some-news--10
+          some-news--11
+          some-news--12
+        ])
+      end
+    end
+
+    context "when the content_id_alias ends in a number" do
+      before { create_v2_document_with_alias("peugeot-206") }
+
+      it "adds the suffix after that number" do
+        expect(content_id_alias_for("Peugeot 206")).to eq("peugeot-206--2")
+      end
+    end
+
+    context "when the content_id_alias begins with a number" do
+      before { create_v2_document_with_alias("2010-to-2015-records") }
+
+      it "adds the suffix as normal" do
+        expect(content_id_alias_for("2010 to 2015 Records")).to eq("2010-to-2015-records--2")
+      end
+    end
+
+    context "when only a suffixed version is in use (e.g. the original document was deleted)" do
+      before { create_v2_document_with_alias("my-title--2") }
+
+      it "uses the content_id_alias without a suffix, as it is available" do
+        expect(content_id_alias_for("My Title")).to eq("my-title")
+      end
+    end
+
+    context "when other content_id_aliases only begin with the same text" do
+      before do
+        create_v2_document_with_alias("my-title")
+        create_v2_document_with_alias("my-title-extended--9")
+        create_v2_document_with_alias("my-title--draft")
+      end
+
+      it "ignores them when choosing the next suffix" do
+        expect(content_id_alias_for("My Title")).to eq("my-title--2")
+      end
+    end
+
+    context "when another content_id_alias differs only by the character in place of an underscore" do
+      before do
+        create_v2_document_with_alias("my_title")
+        create_v2_document_with_alias("myXtitle--7")
+      end
+
+      it "is not treated as part of the sequence" do
+        expect(content_id_alias_for("my_title")).to eq("my_title--2")
       end
     end
   end
@@ -384,7 +569,7 @@ RSpec.describe V2::Document, type: :model do
         sluggable_string: "current-tax-year",
         block_type: "time_period",
       )
-      document.valid? # triggers FriendlyId to set content_id_alias
+      document.valid? # sets content_id_alias
       expect(document.built_embed_code).to eq("{{embed:content_block_time_period:current-tax-year}}")
     end
   end
@@ -395,7 +580,7 @@ RSpec.describe V2::Document, type: :model do
         sluggable_string: "current-tax-year",
         block_type: "time_period",
       )
-      document.valid? # triggers FriendlyId to set content_id_alias
+      document.valid? # sets content_id_alias
       expect(document.embed_code_for_field("date_range/start/date"))
         .to eq("{{embed:content_block_time_period:current-tax-year/date_range/start/date}}")
     end

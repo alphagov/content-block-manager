@@ -1,9 +1,6 @@
 module V2
   class Document < ApplicationRecord
-    extend FriendlyId
     include V2::Document::Scopes::SearchableByKeyword
-
-    friendly_id :sluggable_string, use: :slugged, slug_column: :content_id_alias, routes: :default
 
     has_many :editions,
              -> { order(created_at: :asc, id: :asc) },
@@ -35,8 +32,11 @@ module V2
             foreign_key: :v2_document_id,
             class_name: "V2::TimePeriodEdition"
 
-    before_validation :generate_content_id, on: :create
-    after_validation :set_content_id_alias_and_embed_code, on: :create
+    # Both are needed:
+    #   1. before_validation so validations see the identifiers, and
+    #   2. before_save for when validation is skipped, e.g. save(validate: false)
+    before_validation :assign_identifiers, if: :new_record?
+    before_save :assign_identifiers, if: :new_record?
 
     enum :block_type, { time_period: "time_period", pension: "pension" }
 
@@ -94,13 +94,53 @@ module V2
 
   private
 
+    # Safe to call repeatedly: existing values are never replaced
+    def assign_identifiers
+      generate_content_id
+      set_content_id_alias_and_embed_code
+    end
+
     def generate_content_id
       self.content_id ||= SecureRandom.uuid
     end
 
     def set_content_id_alias_and_embed_code
-      self.content_id_alias = friendly_id
-      self.embed_code = built_embed_code
+      self.content_id_alias ||= unique_content_id_alias
+      self.embed_code = built_embed_code if content_id_alias.present?
+    end
+
+    def unique_content_id_alias
+      base = sluggable_string.to_s.to_slug.truncate(150).normalize.to_s.parameterize
+      return if base.blank?
+
+      existing = content_id_aliases_in_use(base)
+      return base unless existing.include?(base)
+
+      "#{base}--#{next_sequence_number(base, existing)}"
+    end
+
+    def content_id_aliases_in_use(base)
+      self.class
+        .where(content_id_alias: base)
+        .or(self.class.where("content_id_alias LIKE ?", "#{self.class.sanitize_sql_like(base)}--%"))
+        .pluck(:content_id_alias)
+    end
+
+    def next_sequence_number(base, existing)
+      one_more_than([1, *sequence_numbers_in_use(base, existing)])
+    end
+
+    def sequence_numbers_in_use(base, existing)
+      suffix_pattern = /\A#{Regexp.escape(base)}--(?<number>\d+)\z/
+
+      existing.filter_map do |content_id_alias|
+        match = suffix_pattern.match(content_id_alias)
+        Integer(match[:number]) if match
+      end
+    end
+
+    def one_more_than(numbers)
+      numbers.max + 1
     end
   end
 end
