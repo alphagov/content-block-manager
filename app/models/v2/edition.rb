@@ -13,7 +13,8 @@ module V2
     validates :change_note, presence: true, if: :major_change?, on: :update_change_note
     validates :major_change, inclusion: { in: [true, false], message: :inclusion }, on: :update_change_note
 
-    before_validation :set_document_sluggable_string, on: :create
+    before_validation :set_document_sluggable_string
+    validate :new_document_does_not_clash_with_v1
 
     scope :most_recent_first, -> { order(created_at: :desc) }
 
@@ -45,6 +46,13 @@ module V2
       return unless document.present? && document.new_record?
 
       document.sluggable_string = title if document.sluggable_string.blank?
+    end
+
+    def new_document_does_not_clash_with_v1
+      return unless document.present? && document.new_record?
+      return unless document.content_id_alias_clashes_with_v1?
+
+      errors.add(:title, V2::Document::V1_CONTENT_ID_ALIAS_CLASH_MESSAGE)
     end
 
     def title_contains_alphanumeric_chars

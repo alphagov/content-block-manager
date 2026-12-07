@@ -90,6 +90,71 @@ RSpec.describe V2::Document, type: :model do
     end
   end
 
+  describe "protection of pre-existing v1 content_id_aliases" do
+    context "when a given content_id_alias is in use in the original 'v1' namespace" do
+      let!(:v1_document) { create(:document, sluggable_string: "Shared Title") }
+
+      it "has the expected v1 content_id_alias" do
+        expect(v1_document.content_id_alias).to eq("shared-title")
+      end
+
+      context "and a new v2 block is created with a first edition title which slugs to the same alias (as via the UI)" do
+        let(:v2_document) { V2::Document.new(block_type: "time_period") }
+        let(:edition) do
+          V2::TimePeriodEdition.new(
+            title: "Shared Title",
+            creator: create(:user),
+            lead_organisation_id: "bcd239a4-68bd-402a-963f-b8647a4c8e46",
+            document: v2_document,
+          )
+        end
+
+        context "and the new v2 block also has the matching content_id from v1" do
+          before { v2_document.content_id = v1_document.content_id }
+
+          it "is saved with the v1 content_id_alias, as this must be the migrated v2 successor block" do
+            edition.save!(context: :editing_title)
+            expect(v2_document.reload.content_id_alias).to eq("shared-title")
+            expect(v2_document.embed_code).to eq("{{embed:content_block_time_period:shared-title}}")
+          end
+        end
+
+        context "and the new v2 block has a different content_id from v1" do
+          it "is NOT saved, as the slugged title clashes with the pre-existing v1 alias" do
+            expect(edition.save(context: :editing_title)).to be(false)
+            expect(v2_document).not_to be_persisted
+            expect(edition.errors[:title]).to include(a_string_including("Try using a different block title"))
+          end
+        end
+      end
+
+      context "and a new block is built with the same content_id_alias set manually in the new v2 namespace" do
+        let(:v2_document) { build(:v2_document, content_id_alias: v1_document.content_id_alias) }
+
+        context "and the new v2 block also has the matching content_id from v1" do
+          before do
+            v2_document.content_id = v1_document.content_id
+          end
+
+          it "will be valid, as this v2 block must be the migrated v2 successor block" do
+            expect(v2_document).to be_valid
+          end
+        end
+
+        context "and the new v2 block has a different content_id from v1" do
+          before do
+            v2_document.content_id = SecureRandom.uuid
+          end
+
+          it "will NOT be valid, as this v2 block's content_id_alias clashes with a pre-existing use" do
+            expect(v2_document).not_to be_valid
+            expect(v2_document.errors.messages[:base]).to include(a_string_including("Try using a different block title"))
+          end
+        end
+      end
+    end
+  end
+
   describe "sluggable_string and content_id_alias (set by the first edition's title)" do
     let(:user) { create(:user) }
     let(:organisation_id) { "bcd239a4-68bd-402a-963f-b8647a4c8e46" }
@@ -315,6 +380,14 @@ RSpec.describe V2::Document, type: :model do
 
       it "is not treated as part of the sequence" do
         expect(content_id_alias_for("my_title")).to eq("my_title--2")
+      end
+    end
+
+    context "when the content_id_alias is only used in the v1 namespace" do
+      before { create(:document, sluggable_string: "My Title") }
+
+      it "is not considered when choosing the suffix (see v1 protection above)" do
+        expect(content_id_alias_for("My Title")).to eq("my-title")
       end
     end
   end

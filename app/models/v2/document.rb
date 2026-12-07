@@ -1,5 +1,8 @@
 module V2
   class Document < ApplicationRecord
+    V1_CONTENT_ID_ALIAS_CLASH_MESSAGE = "A content_id_alias from 'v1' can only be used in v2 if " \
+      "you are also reusing the block's content_id (i.e. migrating an existing block). " \
+      "Try using a different block title.".freeze
     include V2::Document::Scopes::SearchableByKeyword
 
     has_many :editions,
@@ -37,6 +40,7 @@ module V2
     #   2. before_save for when validation is skipped, e.g. save(validate: false)
     before_validation :assign_identifiers, if: :new_record?
     before_save :assign_identifiers, if: :new_record?
+    validate :ensure_v1_content_id_alias_reused_safely, if: :new_record?
 
     enum :block_type, { time_period: "time_period", pension: "pension" }
 
@@ -92,6 +96,15 @@ module V2
       editions.published.any?
     end
 
+    # A v1 alias may only be reused when migrating that v1 block to v2,
+    # i.e. when the content_id matches too.
+    def content_id_alias_clashes_with_v1?
+      assign_identifiers
+      return false if content_id_alias.blank?
+
+      ::Document.where(content_id_alias:).where.not(content_id:).exists?
+    end
+
   private
 
     # Safe to call repeatedly: existing values are never replaced
@@ -141,6 +154,10 @@ module V2
 
     def one_more_than(numbers)
       numbers.max + 1
+    end
+
+    def ensure_v1_content_id_alias_reused_safely
+      errors.add(:base, V1_CONTENT_ID_ALIAS_CLASH_MESSAGE) if content_id_alias_clashes_with_v1?
     end
   end
 end
