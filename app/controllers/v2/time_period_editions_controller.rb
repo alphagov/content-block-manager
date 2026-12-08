@@ -9,6 +9,11 @@ module V2
         @edition = V2::TimePeriodEdition.new
         @edition.build_document(block_type:)
       end
+
+      @context = I18n.t("v2.time_period_edition.new.context")
+      @title = I18n.t("v2.time_period_edition.new.title")
+
+      render "v2/editions/new"
     end
 
     def create
@@ -27,13 +32,21 @@ module V2
           @edition,
         )
       else
-        render :new, status: :unprocessable_content
+        render "v2/editions/new", status: :unprocessable_content
       end
     end
 
     def show; end
 
-    def edit; end
+    def edit
+      @edition = V2::TimePeriodEdition.find(params[:id])
+      @document = @edition.document
+
+      @context = I18n.t("v2.time_period_edition.edit.context")
+      @title = I18n.t("v2.time_period_edition.edit.title")
+
+      render "v2/editions/edit"
+    end
 
     def update
       @edition.assign_attributes(edition_params.except(:creator))
@@ -47,7 +60,10 @@ module V2
           redirect_to initial_or_subsequent_edition_workflow_path
         end
       else
-        render :edit, status: :unprocessable_content
+        @context = I18n.t("v2.time_period_edition.new.context")
+        @title = I18n.t("v2.time_period_edition.new.title")
+
+        render "v2/editions/edit", status: :unprocessable_content
       end
     end
 

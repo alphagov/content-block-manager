@@ -46,7 +46,7 @@ module V2
       if block_type.blank?
         redirect_to new_v2_document_path, flash: { error: I18n.t("activerecord.errors.models.v2/document.attributes.block_type.blank") }
       else
-        redirect_to path_for_selected_type(block_type)
+        redirect_to new_path_for_selected_type(block_type)
       end
     end
 
@@ -56,9 +56,11 @@ module V2
       { lead_organisation: "" }
     end
 
-    def path_for_selected_type(block_type)
+    def new_path_for_selected_type(block_type)
       if block_type == "time_period"
         new_v2_time_period_edition_path
+      elsif block_type == "pension"
+        new_v2_pension_edition_path
       end
     end
   end

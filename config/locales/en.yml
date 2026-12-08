@@ -478,6 +478,10 @@ en:
         success: 'Time period was successfully created.'
       update:
         success: 'Time period was successfully updated.'
+    pension_edition:
+      new:
+        title: 'Create pension'
+        context: 'Create content block'
     edition:
       internal_note:
         saved: Internal note saved

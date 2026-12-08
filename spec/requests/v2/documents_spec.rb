@@ -163,6 +163,14 @@ RSpec.describe "V2 documents", type: :request do
       end
     end
 
+    context "when passed a pension block type param" do
+      it "redirects to the new penson edition path" do
+        post v2_documents_path, params: { block_type: "pension" }
+
+        expect(response).to redirect_to(new_v2_pension_edition_path)
+      end
+    end
+
     context "when passed an empty block type param" do
       it "redirects to the new v2 document path with an error message" do
         post v2_documents_path, params: { block_type: "" }

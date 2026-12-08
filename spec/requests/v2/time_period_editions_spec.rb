@@ -14,7 +14,7 @@ RSpec.describe "V2 time period editions", type: :request do
 
       it "renders the correct page successfully" do
         expect(response).to have_http_status(:success)
-        expect(response).to render_template("v2/time_period_editions/new")
+        expect(response).to render_template("v2/editions/new")
       end
 
       it "contains the correct form with the required fields" do
@@ -60,7 +60,7 @@ RSpec.describe "V2 time period editions", type: :request do
 
       it "renders the correct page successfully" do
         expect(response).to have_http_status(:success)
-        expect(response).to render_template("v2/time_period_editions/new")
+        expect(response).to render_template("v2/editions/new")
       end
 
       it "contains the correct form with the required fields, pre-populated with the previous edition's content" do
@@ -210,7 +210,7 @@ RSpec.describe "V2 time period editions", type: :request do
         }.not_to change(V2::TimePeriodEdition, :count)
 
         expect(response).to have_http_status(:unprocessable_content)
-        expect(response).to render_template("v2/time_period_editions/new")
+        expect(response).to render_template("v2/editions/new")
 
         expect(page).to have_css(".gem-c-error-summary__list-item", text: "Title cannot be blank")
         expect(page).to have_css(".gem-c-error-summary__list-item", text: "Lead organisation cannot be blank")
@@ -320,7 +320,7 @@ RSpec.describe "V2 time period editions", type: :request do
       put v2_document_edition_path(existing_edition.document, existing_edition), params: { edition: invalid_params }
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(response).to render_template("v2/time_period_editions/edit")
+      expect(response).to render_template("v2/editions/edit")
 
       expect(page).to have_css(".gem-c-error-summary__list-item", text: "Title cannot be blank")
       expect(page).to have_css(".gem-c-error-summary__list-item", text: "Lead organisation cannot be blank")
