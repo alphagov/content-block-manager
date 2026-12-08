@@ -1,4 +1,4 @@
-RSpec.describe "V2::TimePeriodDateRange", type: :request do
+RSpec.describe "V2::TimePeriodDateRanges", type: :request do
   setup do
     logout
     user = create(:user)
