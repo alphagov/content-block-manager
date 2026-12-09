@@ -207,6 +207,12 @@ Then("I see errors telling me I have not entered valid dates") do
   expect(page).to have_content("End date is not a valid date")
 end
 
+Then("I am viewing the form to create a new pension edition") do
+  within "h1" do
+    expect(page).to have_content(I18n.t("v2.pension_edition.new.title"))
+  end
+end
+
 def fill_in_edition_details(title:, description:, lead_organisation:, instructions:)
   fill_in "edition[title]", with: title
   fill_in "Description", with: description
