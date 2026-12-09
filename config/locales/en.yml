@@ -67,6 +67,13 @@ en:
               blank: "Enter an end date"
               invalid_date: "End date is not a valid date"
               must_be_after_start_date: "End date must be after start date"
+        v2/pension_amount:
+          format: "%{message}"
+          attributes:
+            amount:
+              blank: Enter an amount
+              not_a_number: Amount must be a number
+              greater_than_or_equal_to: Amount must be £0 or more
     attributes:
       edition/document:
         title:
@@ -482,6 +489,8 @@ en:
       new:
         title: 'Create pension'
         context: 'Create content block'
+      create:
+        success: 'Pension was successfully created.'
     edition:
       internal_note:
         saved: Internal note saved
