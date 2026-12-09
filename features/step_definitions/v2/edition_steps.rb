@@ -28,10 +28,10 @@ When("I am viewing the form to update an existing Time Period Edition") do
   visit edit_v2_document_edition_path(@time_period_edition.document, @time_period_edition)
 end
 
-When("I fill the Time Period Edition details correctly") do
+When("I fill the edition details correctly") do
   fill_in_edition_details(
-    title: "Test Time Period Edition",
-    description: "This is a test time period edition.",
+    title: "Test Edition",
+    description: "This is a test edition.",
     lead_organisation: "Ministry of Example",
     instructions: "Please review and publish.",
   )

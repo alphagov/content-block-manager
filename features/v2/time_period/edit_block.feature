@@ -51,7 +51,7 @@ Feature: Edit Time Period Edition
     And I see that the change note is present on the review page
 
   Scenario: Editor can edit an existing Time Period Edition
-    When I fill the Time Period Edition details correctly
+    When I fill the edition details correctly
     And I save and continue
     Then I see the internal note page
     And I see that the Edition was updated successfully

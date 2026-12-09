@@ -66,7 +66,7 @@ Feature: Create Time Period Edition
     Then I see which Time Period Edition errors I need to correct
 
   Scenario: Editor is informed when creating a date range incorrectly
-    When I fill the Time Period Edition details correctly
+    When I fill the edition details correctly
     And I continue to the date range page
     And I fill the Time Period Date Range details with invalid data
     And I save and continue
