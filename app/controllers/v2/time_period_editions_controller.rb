@@ -2,7 +2,7 @@ module V2
   class TimePeriodEditionsController < BaseController
     before_action :set_document, :set_edition, only: %i[edit update]
     def new
-      if document_id_in_params?
+      if subsequent_edition?
         set_document
         @edition = @document.latest_published_edition.dup
       else
@@ -19,7 +19,7 @@ module V2
     def create
       @edition = V2::TimePeriodEdition.new(edition_params)
 
-      if document_id_in_params?
+      if subsequent_edition?
         set_document
         @edition.document = @document
       else

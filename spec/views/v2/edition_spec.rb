@@ -12,7 +12,7 @@ RSpec.describe "v2/editions/new", type: :view do
     context "when no document is provided" do
       before do
         without_partial_double_verification do
-          allow(view).to receive(:document_id_in_params?).and_return(false)
+          allow(view).to receive(:subsequent_edition?).and_return(false)
         end
       end
 
@@ -40,7 +40,7 @@ RSpec.describe "v2/editions/new", type: :view do
     context "when document id is provided" do
       before do
         without_partial_double_verification do
-          allow(view).to receive(:document_id_in_params?).and_return(true)
+          allow(view).to receive(:subsequent_edition?).and_return(true)
         end
       end
 
