@@ -26,7 +26,7 @@ module V2
         @document = @edition.build_document(block_type:)
       end
 
-      if @edition.save
+      if @edition.save(context: :editing_title)
         redirect_to edit_v2_document_edition_date_range_path(
           @document,
           @edition,
@@ -51,7 +51,7 @@ module V2
     def update
       @edition.assign_attributes(edition_params.except(:creator))
 
-      if @edition.save
+      if @edition.save(context: :editing_title)
         if !has_associated_date_range
           redirect_to edit_v2_document_edition_date_range_path(@document, @edition)
         else
