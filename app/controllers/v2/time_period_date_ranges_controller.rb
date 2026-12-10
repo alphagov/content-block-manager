@@ -1,7 +1,7 @@
 module V2
   class TimePeriodDateRangesController < BaseController
     before_action :set_edition, :set_document
-    before_action :populate_existing_date_range, if: -> { document_id_in_params? }, only: :edit
+    before_action :populate_existing_date_range, unless: -> { @document.is_new_block? }, only: :edit
 
     def edit; end
 
