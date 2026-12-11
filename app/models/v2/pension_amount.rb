@@ -11,5 +11,13 @@ module V2
 
     validates :amount, presence: true, numericality: { greater_than_or_equal_to: 0, allow_nil: true }
     validates :frequency, inclusion: { in: FREQUENCIES.keys }
+
+    def frequency_label
+      FREQUENCIES[frequency]
+    end
+
+    def amount_label
+      ActiveSupport::NumberHelper.number_to_currency(amount, unit: "£")
+    end
   end
 end
