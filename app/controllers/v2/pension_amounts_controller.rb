@@ -2,7 +2,9 @@ module V2
   class PensionAmountsController < BaseController
     before_action :set_edition, :set_document, :set_pension_amount
 
-    def new; end
+    def new
+      @select_options = frequency_select_options
+    end
 
     def create
       if @edition.update(edition_params)
@@ -16,6 +18,8 @@ module V2
             href: "#pension_amount_#{error.attribute.to_s.tr('.', '_')}",
           }
         end
+        @select_options = frequency_select_options
+
         render :new, status: :unprocessable_content
       end
     end
@@ -23,11 +27,22 @@ module V2
   private
 
     def edition_params
-      params.require(:edition).permit(pension_amount_attributes: %i[amount])
+      params.require(:edition).permit(pension_amount_attributes: %i[amount frequency])
     end
 
     def set_pension_amount
       @pension_amount = @edition.build_pension_amount
+    end
+
+    def frequency_select_options
+      [{ text: "Select a frequency", value: "" }] +
+        PensionAmount::FREQUENCIES.map do |value, text|
+          {
+            text:,
+            value:,
+            selected: @edition.pension_amount&.frequency == value,
+          }
+        end
     end
   end
 end

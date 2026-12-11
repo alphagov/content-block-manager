@@ -18,12 +18,20 @@ RSpec.describe "V2::PensionAmounts", type: :request do
         expect(response).to render_template("v2/pension_amounts/new")
       end
 
-      it "will not pre-populate the amount field" do
+      it "will not pre-populate the form fields" do
         expect(assigns(:edition).amount).to be_nil
 
         expect(page).to have_css("form[action='#{v2_document_edition_pension_amount_path(edition.document, edition)}']") do |form|
           expect(form.find_field("edition[pension_amount_attributes][amount]").value).to be_blank
+          expect(form.find_field("edition[pension_amount_attributes][frequency]").value).to be_blank
         end
+      end
+
+      it "renders the dropdown with the frequency options" do
+        expect(page).to have_select(
+          "pension_amount_frequency",
+          options: ["Select a frequency", "a day", "a week", "a month", "a year"],
+        )
       end
     end
   end
@@ -35,11 +43,12 @@ RSpec.describe "V2::PensionAmounts", type: :request do
 
     let(:document) { edition.document }
 
-    let(:empty_amount_attributes) do
+    let(:empty_form_attributes) do
       {
         edition: {
           pension_amount_attributes: {
             amount: nil,
+            frequency: nil,
           },
         },
       }
@@ -50,16 +59,6 @@ RSpec.describe "V2::PensionAmounts", type: :request do
         edition: {
           pension_amount_attributes: {
             amount: "hello world",
-          },
-        },
-      }
-    end
-
-    let(:empty_amount_attributes) do
-      {
-        edition: {
-          pension_amount_attributes: {
-            amount: "",
           },
         },
       }
@@ -76,23 +75,25 @@ RSpec.describe "V2::PensionAmounts", type: :request do
     end
 
     context "with valid parameters" do
-      let(:valid_amount_attributes) do
+      let(:valid_form_attributes) do
         {
           edition: {
             pension_amount_attributes: {
               amount: "110.45",
+              frequency: "weekly",
             },
           },
         }
       end
 
-      context "when the pension edition has no amount value" do
+      context "when the pension edition has no existing amount value" do
         it "creates and associates the pension amount with the edition" do
-          post v2_document_edition_pension_amount_path(document, edition), params: valid_amount_attributes
+          post v2_document_edition_pension_amount_path(document, edition), params: valid_form_attributes
 
           edition.reload
           expect(edition.pension_amount).to be_present
           expect(edition.pension_amount.amount).to eq(110.45)
+          expect(edition.pension_amount.frequency).to eq("weekly")
         end
       end
 
@@ -104,7 +105,7 @@ RSpec.describe "V2::PensionAmounts", type: :request do
 
         it "redirects to the review path with the creation success message" do
           post v2_document_edition_pension_amount_path(document, edition),
-               params: valid_amount_attributes
+               params: valid_form_attributes
 
           expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(document, edition))
           expect(flash[:success]).to eq(I18n.t("v2.pension_edition.create.success"))
@@ -132,7 +133,40 @@ RSpec.describe "V2::PensionAmounts", type: :request do
         expect(response).to render_template(:new)
       end
 
-      context "with a string value" do
+      it "retains the values in the form" do
+        partially_valid_amount_attributes =
+          {
+            edition: {
+              pension_amount_attributes: {
+                amount: "hello world",
+                frequency: "yearly",
+              },
+            },
+          }
+
+        post v2_document_edition_pension_amount_path(document, edition),
+             params: partially_valid_amount_attributes
+
+        expect(page).to have_css("form[action='#{v2_document_edition_pension_amount_path(edition.document, edition)}']") do |form|
+          expect(form.find_field("edition[pension_amount_attributes][amount]").value).to eq("hello world")
+          expect(form.find_field("edition[pension_amount_attributes][frequency]").value).to eq("yearly")
+        end
+      end
+
+      context "with an empty values" do
+        it "renders blank submission errors" do
+          post v2_document_edition_pension_amount_path(document, edition),
+               params: empty_form_attributes
+
+          expect(page).to have_css(".gem-c-error-summary__list-item", text: "Enter an amount")
+          expect(page).to have_css(".govuk-error-message", text: "Enter an amount")
+
+          expect(page).to have_css(".gem-c-error-summary__list-item", text: "Select how often the amount is paid")
+          expect(page).to have_css(".govuk-error-message", text: "Select how often the amount is paid")
+        end
+      end
+
+      context "with a string amount value" do
         it "renders a must be a number error" do
           post v2_document_edition_pension_amount_path(document, edition),
                params: string_amount_attributes
@@ -142,17 +176,7 @@ RSpec.describe "V2::PensionAmounts", type: :request do
         end
       end
 
-      context "with an empty value" do
-        it "renders a blank submission error" do
-          post v2_document_edition_pension_amount_path(document, edition),
-               params: empty_amount_attributes
-
-          expect(page).to have_css(".gem-c-error-summary__list-item", text: "Enter an amount")
-          expect(page).to have_css(".govuk-error-message", text: "Enter an amount")
-        end
-      end
-
-      context "with a negative value" do
+      context "with a negative amount value" do
         it "renders a must be a number error" do
           post v2_document_edition_pension_amount_path(document, edition),
                params: negative_amount_attributes

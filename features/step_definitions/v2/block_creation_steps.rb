@@ -223,4 +223,5 @@ end
 
 And("I fill in the pension amount form correctly") do
   fill_in "edition[pension_amount_attributes][amount]", with: "145.30"
+  select("a month")
 end
