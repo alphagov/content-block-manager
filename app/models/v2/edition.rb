@@ -38,6 +38,10 @@ module V2
       published? || scheduled?
     end
 
+    def controller
+      "V2::#{document.block_type.camelize}EditionsController".constantize
+    end
+
   private
 
     def set_document_sluggable_string

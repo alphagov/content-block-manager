@@ -21,6 +21,10 @@ module V2
       end
     end
 
+    def self.final_edit_step(document, edition)
+      Rails.application.routes.url_helpers.edit_v2_pension_document_edition_pension_amount_path(document, edition)
+    end
+
   private
 
     def block_type
