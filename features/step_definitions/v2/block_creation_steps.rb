@@ -220,3 +220,7 @@ Then("I see the edit time period page") do
     expect(page).to have_content("Edit time period")
   end
 end
+
+And("I fill in the pension amount form correctly") do
+  fill_in "edition[pension_amount_attributes][amount]", with: "145.30"
+end

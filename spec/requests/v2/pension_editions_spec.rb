@@ -71,8 +71,10 @@ RSpec.describe "V2 pension editions", type: :request do
         expect(edition.document.block_type).to eq("pension")
       end
 
-      it "redirects to the documents index page" do
-        expect(response).to redirect_to v2_documents_path
+      it "redirects to the pension amount page" do
+        edition = assigns(:edition)
+
+        expect(response).to redirect_to new_v2_document_edition_pension_amount_path(edition.document, edition)
         expect(response).to have_http_status(:redirect)
       end
     end
@@ -95,12 +97,14 @@ RSpec.describe "V2 pension editions", type: :request do
         }
       end
 
-      it "creates a new pension document and first edition, and redirects to the document index page" do
+      it "creates a new pension document and first edition, and redirects to the pension amount page" do
         expect {
           post v2_pension_editions_path, params: valid_params
         }.to change(V2::PensionEdition, :count).by(1).and change(V2::Document, :count).by(1)
 
-        expect(response).to redirect_to(v2_documents_path)
+        expected_created_edition = V2::PensionEdition.last
+
+        expect(response).to redirect_to new_v2_document_edition_pension_amount_path(expected_created_edition.document, expected_created_edition)
         follow_redirect!
       end
     end
