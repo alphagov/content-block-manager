@@ -1,4 +1,4 @@
-class Edition::Show::V2::NotesSummaryCardComponent < ViewComponent::Base
+class Edition::Show::V2::NotesSummaryCardComponent < Document::Index::V2::SummaryCardComponent
   def initialize(edition:)
     @edition = edition
     @document = edition.document

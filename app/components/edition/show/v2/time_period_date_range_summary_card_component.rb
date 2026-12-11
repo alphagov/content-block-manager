@@ -1,4 +1,4 @@
-class Edition::Show::V2::TimePeriodDateRangeSummaryCardComponent < ViewComponent::Base
+class Edition::Show::V2::TimePeriodDateRangeSummaryCardComponent < Document::Index::V2::SummaryCardComponent
   def initialize(edition:)
     @edition = edition
     @document = edition.document
