@@ -67,6 +67,10 @@ module V2
       end
     end
 
+    def self.final_step(document, edition)
+      Rails.application.routes.url_helpers.edit_v2_document_edition_date_range_path(document, edition)
+    end
+
   private
 
     def block_type
