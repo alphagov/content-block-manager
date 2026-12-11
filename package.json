@@ -34,7 +34,7 @@
     "markdownlint": "^0.42.2",
     "markdownlint-cli": "^0.50.0",
     "minimatch": "^11.0.10",
-    "neostandard": "^0.14.1",
+    "neostandard": "^0.14.2",
     "picomatch": "^4.0.7",
     "prettier": "^3.10.2",
     "stylelint": "^17.16.0",
