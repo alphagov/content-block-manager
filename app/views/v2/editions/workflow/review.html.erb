@@ -21,9 +21,15 @@
             Edition::Show::V2::ReviewSummaryCardComponent.new(edition: @edition),
           ) %>
 
-      <%= render(
-            Edition::Show::V2::TimePeriodDateRangeSummaryCardComponent.new(edition: @edition),
+      <% if @document.block_type == "time_period" %>
+        <%= render(
+              Edition::Show::V2::TimePeriodDateRangeSummaryCardComponent.new(edition: @edition),
+            ) %>
+      <% elsif @document.block_type == "pension" %>
+          <%= render(
+            Edition::Show::V2::PensionAmountSummaryCardComponent.new(edition: @edition),
           ) %>
+      <% end %>
 
       <% unless @document.is_new_block? %>
         <%= render(

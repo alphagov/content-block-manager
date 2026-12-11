@@ -21,8 +21,22 @@ RSpec.describe "V2::PrePublicationReviews", type: :request do
         expect(response).to render_template("v2/editions/workflow/review")
       end
 
-      it "renders the correct page title from the helper method" do
-        expect(response.body).to include("Review time period")
+      context "when the document is a time period" do
+        it "renders the time period components" do
+          expect(response.body).to include("Review time period")
+          expect(response.body).to include("Date range details")
+        end
+      end
+
+      context "when the document is a pension" do
+        let(:pension_edition) { create(:v2_pension_edition, pension_amount: build(:v2_pension_amount), lead_organisation_id: organisation.id) }
+
+        it "renders the pension components" do
+          get v2_document_edition_pre_publication_review_path(pension_edition.document, pension_edition)
+
+          expect(response.body).to include("Review pension")
+          expect(response.body).to include("Amount details")
+        end
       end
     end
 
