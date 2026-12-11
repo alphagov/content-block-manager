@@ -74,6 +74,8 @@ en:
               blank: Enter an amount
               not_a_number: Amount must be a number
               greater_than_or_equal_to: Amount must be £0 or more
+            frequency:
+              inclusion: Select how often the amount is paid
     attributes:
       edition/document:
         title:
