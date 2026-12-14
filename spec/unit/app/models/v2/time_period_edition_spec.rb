@@ -24,7 +24,7 @@ RSpec.describe V2::TimePeriodEdition, type: :model do
     it "inherits title presence validation from V2::Edition" do
       edition = described_class.new(title: nil, lead_organisation_id: SecureRandom.uuid)
       expect(edition).not_to be_valid
-      expect(edition.errors[:title]).to include("cannot be blank")
+      expect(edition.errors[:title]).to include("Title cannot be blank")
     end
   end
 

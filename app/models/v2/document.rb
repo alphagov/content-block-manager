@@ -1,9 +1,7 @@
 module V2
   class Document < ApplicationRecord
-    extend FriendlyId
     include V2::Document::Scopes::SearchableByKeyword
-
-    friendly_id :sluggable_string, use: :slugged, slug_column: :content_id_alias, routes: :default
+    include V2::Document::HasUniqueIdentifiers
 
     has_many :editions,
              -> { order(created_at: :asc, id: :asc) },
@@ -34,9 +32,6 @@ module V2
             -> { published.most_recent_first },
             foreign_key: :v2_document_id,
             class_name: "V2::TimePeriodEdition"
-
-    before_validation :generate_content_id, on: :create
-    after_validation :set_content_id_alias_and_embed_code, on: :create
 
     enum :block_type, { time_period: "time_period", pension: "pension" }
 
@@ -90,17 +85,6 @@ module V2
 
     def has_published_edition?
       editions.published.any?
-    end
-
-  private
-
-    def generate_content_id
-      self.content_id ||= SecureRandom.uuid
-    end
-
-    def set_content_id_alias_and_embed_code
-      self.content_id_alias = friendly_id
-      self.embed_code = built_embed_code
     end
   end
 end

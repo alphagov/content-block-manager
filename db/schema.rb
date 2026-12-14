@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_183817) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_124037) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -132,6 +132,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_183817) do
     t.string "sluggable_string"
     t.boolean "testing_artefact"
     t.datetime "updated_at", null: false
+    t.index ["content_id_alias"], name: "index_v2_documents_on_content_id_alias", unique: true
+    t.index ["embed_code"], name: "index_v2_documents_on_embed_code", unique: true
   end
 
   create_table "v2_domain_events", force: :cascade do |t|

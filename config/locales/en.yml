@@ -46,17 +46,17 @@ en:
             block_type:
               blank: Select a content block
         v2/edition:
+          format: "%{message}"
           attributes:
             title:
-              blank: "cannot be blank"
-              alphanumeric: "must contain at least one letter or number"
+              blank: "%{attribute} cannot be blank"
+              alphanumeric: "%{attribute} must contain at least one letter or number"
             lead_organisation_id:
-              blank: "cannot be blank"
+              blank: "%{attribute} cannot be blank"
             major_change:
-              format: "%{message}"
               inclusion: Select if users have to know the content has changed
             change_note:
-              blank: cannot be blank
+              blank: "%{attribute} cannot be blank"
         v2/time_period_date_range:
           format: "%{message}"
           attributes:

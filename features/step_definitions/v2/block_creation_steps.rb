@@ -5,6 +5,7 @@ Given("the following time period content blocks have been drafted:") do |table|
 
     document = V2::Document.create!(
       block_type: "time_period",
+      sluggable_string: row["Time period name"],
       updated_at: updated_at,
     )
 
@@ -25,9 +26,7 @@ Given("the following time period content block has been published:") do |table|
   table.hashes.each do |row|
     organisation = Organisation.all.first
 
-    @document = V2::Document.create!(
-      block_type: "time_period",
-    )
+    @document = create(:v2_document, block_type: "time_period")
 
     @edition = create(
       :v2_time_period_edition,
@@ -59,7 +58,7 @@ Given("{int} time period content blocks exist") do |count|
   organisation = Organisation.all.first
 
   count.times do |i|
-    document = V2::Document.create!(block_type: "time_period")
+    document = V2::Document.create!(block_type: "time_period", sluggable_string: "Content Block #{i + 1}")
     create(
       :v2_time_period_edition,
       document: document,
@@ -78,7 +77,7 @@ Given(/^a content block exists with title "([^"]*)" created (\d+) (day|days|hour
   time_ago = amount.to_i.public_send(unit).ago
   organisation = Organisation.all.first
 
-  document = V2::Document.create!(block_type: "time_period")
+  document = V2::Document.create!(block_type: "time_period", sluggable_string: title)
 
   create(
     :v2_time_period_edition,
