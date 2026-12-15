@@ -1,6 +1,6 @@
 <%= form_with(
     model: @edition,
-    url: v2_document_edition_pension_amount_path(@edition.document, @edition),
+    url: v2_pension_document_edition_pension_amount_path(@edition.document, @edition),
     method: :post,
 ) do |f| %>
  <%= render "govuk_publishing_components/components/input", {

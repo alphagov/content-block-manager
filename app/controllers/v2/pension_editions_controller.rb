@@ -15,7 +15,7 @@ module V2
       @document = @edition.build_document(block_type:)
 
       if @edition.save
-        redirect_to new_v2_document_edition_pension_amount_path(@edition.document, @edition)
+        redirect_to new_v2_pension_document_edition_pension_amount_path(@edition.document, @edition)
       else
         render "v2/editions/new", status: :unprocessable_content
       end
