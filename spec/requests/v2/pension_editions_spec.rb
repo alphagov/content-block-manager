@@ -74,7 +74,7 @@ RSpec.describe "V2 pension editions", type: :request do
       it "redirects to the pension amount page" do
         edition = assigns(:edition)
 
-        expect(response).to redirect_to new_v2_document_edition_pension_amount_path(edition.document, edition)
+        expect(response).to redirect_to new_v2_pension_document_edition_pension_amount_path(edition.document, edition)
         expect(response).to have_http_status(:redirect)
       end
     end
@@ -104,7 +104,7 @@ RSpec.describe "V2 pension editions", type: :request do
 
         expected_created_edition = V2::PensionEdition.last
 
-        expect(response).to redirect_to new_v2_document_edition_pension_amount_path(expected_created_edition.document, expected_created_edition)
+        expect(response).to redirect_to new_v2_pension_document_edition_pension_amount_path(expected_created_edition.document, expected_created_edition)
         follow_redirect!
       end
     end

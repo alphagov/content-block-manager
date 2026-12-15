@@ -64,7 +64,7 @@ RSpec.describe "V2 time period editions", type: :request do
       end
 
       it "contains the correct form with the required fields, pre-populated with the previous edition's content" do
-        expect(page).to have_css("form[action='#{v2_document_editions_path(document)}']") do |form|
+        expect(page).to have_css("form[action='#{v2_pension_document_editions_path(document)}']") do |form|
           expect(form).to have_field("edition[title]", text: previous_edition.title)
           expect(form).to have_field("edition[description]", text: previous_edition.description)
           expect(form).to have_select("edition[lead_organisation_id]") do |select|
@@ -133,12 +133,12 @@ RSpec.describe "V2 time period editions", type: :request do
     let(:document) { previous_edition.document }
 
     before do
-      post v2_document_editions_path(document,
-                                     previous_edition,
-                                     edition: { title: "test",
-                                                lead_organisation_id: organisation.id,
-                                                instructions_to_publishers: "foo",
-                                                description: "bar" })
+      post v2_pension_document_editions_path(document,
+                                             previous_edition,
+                                             edition: { title: "test",
+                                                        lead_organisation_id: organisation.id,
+                                                        instructions_to_publishers: "foo",
+                                                        description: "bar" })
     end
 
     describe "when submitting the form" do
