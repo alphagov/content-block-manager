@@ -68,8 +68,10 @@ Rails.application.routes.draw do
       resources :editions, only: [], concerns: :has_workflow
 
       constraints EditionTypeConstraints.new("V2::TimePeriodEdition") do
-        resources :editions, only: %i[new create edit update], controller: "time_period_editions" do
-          resource :time_period_date_range, only: %i[edit update], as: "date_range", path: "date-range", controller: "time_period_date_ranges"
+        scope as: :time_period do
+          resources :editions, only: %i[new create edit update], controller: "time_period_editions" do
+            resource :time_period_date_range, only: %i[edit update], as: "date_range", path: "date-range", controller: "time_period_date_ranges"
+          end
         end
       end
 

@@ -27,7 +27,7 @@ module V2
       end
 
       if @edition.save
-        redirect_to edit_v2_document_edition_date_range_path(
+        redirect_to edit_v2_time_period_document_edition_date_range_path(
           @document,
           @edition,
         )
@@ -53,7 +53,7 @@ module V2
 
       if @edition.save
         if !has_associated_date_range
-          redirect_to edit_v2_document_edition_date_range_path(@document, @edition)
+          redirect_to edit_v2_time_period_document_edition_date_range_path(@document, @edition)
         else
           flash[:success] = I18n.t("v2.time_period_edition.update.success")
 

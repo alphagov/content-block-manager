@@ -19,7 +19,7 @@ class Edition::Show::V2::TimePeriodDateRangeSummaryCardComponent < ViewComponent
     [
       {
         label: "Edit",
-        href: edit_v2_document_edition_date_range_path(@document, @edition),
+        href: edit_v2_time_period_document_edition_date_range_path(@document, @edition),
       },
     ]
   end

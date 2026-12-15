@@ -10,7 +10,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
       let(:edition) { create(:v2_time_period_edition) }
 
       before do
-        get edit_v2_document_edition_date_range_path(edition.document, edition)
+        get edit_v2_time_period_document_edition_date_range_path(edition.document, edition)
       end
 
       it "renders the edit view successfully" do
@@ -22,7 +22,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
         expect(assigns(:edition).date_range.start).to be_nil
         expect(assigns(:edition).date_range.end).to be_nil
 
-        expect(page).to have_css("form[action='#{v2_document_edition_date_range_path(edition.document, edition)}']") do |form|
+        expect(page).to have_css("form[action='#{v2_time_period_document_edition_date_range_path(edition.document, edition)}']") do |form|
           expect(form).to have_select("edition[date_range_attributes][start(5i)]", selected: nil)
           expect(form).to have_select("edition[date_range_attributes][start(4i)]", selected: nil)
           expect(form.find_field("edition[date_range_attributes][start(3i)]").value).to be_blank
@@ -46,7 +46,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
       before do
         old_edition.reload
 
-        get edit_v2_document_edition_date_range_path(new_edition.document, new_edition)
+        get edit_v2_time_period_document_edition_date_range_path(new_edition.document, new_edition)
       end
 
       it "renders the edit view successfully" do
@@ -59,7 +59,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
         expect(assigns(:edition).date_range.start).to eq(old_edition.date_range.start)
         expect(assigns(:edition).date_range.end).to eq(old_edition.date_range.end)
 
-        expect(page).to have_css("form[action='#{v2_document_edition_date_range_path(new_edition.document, new_edition)}']") do |form|
+        expect(page).to have_css("form[action='#{v2_time_period_document_edition_date_range_path(new_edition.document, new_edition)}']") do |form|
           expect(form).to have_select("edition[date_range_attributes][start(5i)]", selected: sprintf("%02d", date_range.start.min))
           expect(form).to have_select("edition[date_range_attributes][start(4i)]", selected: sprintf("%02d", date_range.start.hour))
           expect(form).to have_field("edition[date_range_attributes][start(3i)]", with: date_range.start.day)
@@ -110,7 +110,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
     context "with valid parameters" do
       context "when there is no existing date range associated with the edition" do
         it "creates and associates the date range with the edition" do
-          patch v2_document_edition_date_range_path(document, edition),
+          patch v2_time_period_document_edition_date_range_path(document, edition),
                 params: valid_date_range_attributes
 
           edition.reload
@@ -126,7 +126,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
           end
 
           it "redirects to the review path with the creation success message" do
-            patch v2_document_edition_date_range_path(document, edition),
+            patch v2_time_period_document_edition_date_range_path(document, edition),
                   params: valid_date_range_attributes
 
             expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(document, edition))
@@ -141,7 +141,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
           end
 
           it "redirects to the internal note path with the creation success message" do
-            patch v2_document_edition_date_range_path(document, edition),
+            patch v2_time_period_document_edition_date_range_path(document, edition),
                   params: valid_date_range_attributes
 
             expect(response).to redirect_to(v2_document_edition_internal_note_path(document, edition))
@@ -177,7 +177,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
 
         it "updates the existing date range in place" do
           expect {
-            patch v2_document_edition_date_range_path(document, edition),
+            patch v2_time_period_document_edition_date_range_path(document, edition),
                   params: update_params
           }.not_to change(existing_date_range.class, :count)
 
@@ -193,7 +193,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
           end
 
           it "redirects to the review path with the update success message" do
-            patch v2_document_edition_date_range_path(document, edition),
+            patch v2_time_period_document_edition_date_range_path(document, edition),
                   params: valid_date_range_attributes
 
             expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(document, edition))
@@ -208,7 +208,7 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
           end
 
           it "redirects to the internal note path with the update success message" do
-            patch v2_document_edition_date_range_path(document, edition),
+            patch v2_time_period_document_edition_date_range_path(document, edition),
                   params: valid_date_range_attributes
 
             expect(response).to redirect_to(v2_document_edition_internal_note_path(document, edition))
@@ -221,20 +221,20 @@ RSpec.describe "V2::TimePeriodDateRanges", type: :request do
     context "with invalid parameters" do
       it "does not update the edition" do
         original_start = edition.date_range&.start
-        patch v2_document_edition_date_range_path(document, edition),
+        patch v2_time_period_document_edition_date_range_path(document, edition),
               params: invalid_date_range_attributes
         edition.reload
         expect(edition.date_range&.start).to eq(original_start)
       end
 
       it "returns unprocessable content status" do
-        patch v2_document_edition_date_range_path(document, edition),
+        patch v2_time_period_document_edition_date_range_path(document, edition),
               params: invalid_date_range_attributes
         expect(response).to have_http_status(:unprocessable_content)
       end
 
       it "renders the edit template" do
-        patch v2_document_edition_date_range_path(document, edition),
+        patch v2_time_period_document_edition_date_range_path(document, edition),
               params: invalid_date_range_attributes
         expect(response).to render_template(:edit)
       end

@@ -55,7 +55,7 @@ RSpec.describe "V2 time period editions", type: :request do
       before do
         allow(Organisation).to receive(:all).and_return([organisation])
 
-        get new_v2_document_edition_path(document)
+        get new_v2_time_period_document_edition_path(document)
       end
 
       it "renders the correct page successfully" do
@@ -121,7 +121,7 @@ RSpec.describe "V2 time period editions", type: :request do
       end
 
       it "redirects to the time period edition date range path" do
-        expect(response).to redirect_to edit_v2_document_edition_date_range_path(assigns(:document), assigns(:edition))
+        expect(response).to redirect_to edit_v2_time_period_document_edition_date_range_path(assigns(:document), assigns(:edition))
         expect(response).to have_http_status(:redirect)
       end
     end
@@ -159,7 +159,7 @@ RSpec.describe "V2 time period editions", type: :request do
       end
 
       it "redirects to the time period edition date range path" do
-        expect(response).to redirect_to edit_v2_document_edition_date_range_path(assigns(:document), assigns(:edition))
+        expect(response).to redirect_to edit_v2_time_period_document_edition_date_range_path(assigns(:document), assigns(:edition))
         expect(response).to have_http_status(:redirect)
       end
     end
@@ -189,7 +189,7 @@ RSpec.describe "V2 time period editions", type: :request do
 
         expected_created_edition = V2::TimePeriodEdition.last
 
-        expect(response).to redirect_to(edit_v2_document_edition_date_range_path(expected_created_edition.document, expected_created_edition))
+        expect(response).to redirect_to(edit_v2_time_period_document_edition_date_range_path(expected_created_edition.document, expected_created_edition))
         follow_redirect!
       end
     end
@@ -254,7 +254,7 @@ RSpec.describe "V2 time period editions", type: :request do
     end
 
     it "updates an existing time period edition" do
-      put v2_document_edition_path(existing_edition.document, existing_edition), params: { edition: updated_params }
+      put v2_time_period_document_edition_path(existing_edition.document, existing_edition), params: { edition: updated_params }
 
       existing_edition.reload
       expect(existing_edition.title).to eq(updated_params[:title])
@@ -272,9 +272,9 @@ RSpec.describe "V2 time period editions", type: :request do
       end
 
       it "redirects to the edit date range page" do
-        put v2_document_edition_path(document, edition_without_date_range), params: { edition: updated_params }
+        put v2_time_period_document_edition_path(document, edition_without_date_range), params: { edition: updated_params }
 
-        expect(response).to redirect_to(edit_v2_document_edition_date_range_path(document, edition_without_date_range))
+        expect(response).to redirect_to(edit_v2_time_period_document_edition_date_range_path(document, edition_without_date_range))
         follow_redirect!
       end
     end
@@ -294,7 +294,7 @@ RSpec.describe "V2 time period editions", type: :request do
         end
 
         it "redirects to the review path with the update success message" do
-          put v2_document_edition_path(edition_with_date_range.document, edition_with_date_range), params: { edition: updated_params }
+          put v2_time_period_document_edition_path(edition_with_date_range.document, edition_with_date_range), params: { edition: updated_params }
           expect(response).to redirect_to(v2_document_edition_pre_publication_review_path(edition_with_date_range.document, edition_with_date_range))
           follow_redirect!
           expect(response.body).to include(I18n.t("v2.time_period_edition.update.success"))
@@ -308,7 +308,7 @@ RSpec.describe "V2 time period editions", type: :request do
         end
 
         it "redirects to the internal note path with the update success message" do
-          put v2_document_edition_path(edition_with_date_range.document, edition_with_date_range), params: { edition: updated_params }
+          put v2_time_period_document_edition_path(edition_with_date_range.document, edition_with_date_range), params: { edition: updated_params }
           expect(response).to redirect_to(v2_document_edition_internal_note_path(edition_with_date_range.document, edition_with_date_range))
           follow_redirect!
           expect(response.body).to include(I18n.t("v2.time_period_edition.update.success"))
@@ -317,7 +317,7 @@ RSpec.describe "V2 time period editions", type: :request do
     end
 
     it "re-renders the edit form with errors when invalid parameters are provided" do
-      put v2_document_edition_path(existing_edition.document, existing_edition), params: { edition: invalid_params }
+      put v2_time_period_document_edition_path(existing_edition.document, existing_edition), params: { edition: invalid_params }
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(response).to render_template("v2/editions/edit")

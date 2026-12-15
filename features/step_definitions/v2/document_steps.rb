@@ -36,7 +36,7 @@ Then("I see the document metadata for the {string} {string} document") do |state
 end
 
 Then("I have the ability to create a new draft edition for the document") do
-  should_see_document_button("Edit #{@document.block_type.humanize.downcase}", href: new_v2_document_edition_path(@document))
+  should_see_document_button("Edit #{@document.block_type.humanize.downcase}", href: new_v2_time_period_document_edition_path(@document))
 end
 
 And("I click the link to Edit Time Period") do
@@ -45,7 +45,7 @@ end
 
 Then("I have the ability to edit the draft edition") do
   button_text = @edition.state == "draft" ? I18n.t("v2.document.show.buttons.finalised_in_draft") : I18n.t("v2.document.show.buttons.finalised_not_in_draft")
-  should_see_document_button(button_text, href: edit_v2_document_edition_path(@document, @document.most_recent_edition))
+  should_see_document_button(button_text, href: edit_v2_time_period_document_edition_path(@document, @document.most_recent_edition))
 end
 
 And("I have the ability to view the current published edition") do
