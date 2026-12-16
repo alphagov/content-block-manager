@@ -39,11 +39,14 @@ RSpec.describe V2::PensionEdition, type: :model do
       edition.update!(
         pension_amount_attributes: {
           amount: "99.99",
+          frequency: "monthly",
         },
       )
+      edition.reload
 
       expect(edition.pension_amount).to be_present
       expect(edition.pension_amount.amount).to eq(BigDecimal("99.99"))
+      expect(edition.pension_amount.frequency).to eq("monthly")
     end
   end
 
