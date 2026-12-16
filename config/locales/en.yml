@@ -493,6 +493,11 @@ en:
         context: 'Create content block'
       create:
         success: 'Pension was successfully created.'
+      edit:
+        title: 'Edit pension'
+        context: 'Edit content block'
+      update:
+        success: 'Pension was successfully updated.'
     edition:
       internal_note:
         saved: Internal note saved
