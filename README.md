@@ -155,4 +155,4 @@ See the [`docs/`](docs/) directory.
 
 ## Contact
 
-The Content Reuse Team are available via Slack at [#govuk-publishing-content-reuse-dev](https://gds.slack.com/archives/C0776B04EJU)
+This app is managed by the Classification Systems Metadata team, who can be found on Slack at [#publishing-csmd-developers](https://gds.slack.com/archives/C0CRC97U4HX)
