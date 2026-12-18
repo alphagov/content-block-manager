@@ -215,9 +215,9 @@ Then("I see the edit date range page") do
   end
 end
 
-Then("I see the edit time period page") do
+Then("I see the edit {string} metadata page") do |block_type|
   within "h1" do
-    expect(page).to have_content("Edit time period")
+    expect(page).to have_content("Edit #{block_type}")
   end
 end
 

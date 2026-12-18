@@ -12,7 +12,7 @@ Feature: Edit Time Period Edition
   Scenario: Editor can return to edit time period edition metadata page
     Given I am viewing the pre publication review page
     When I follow the link to edit the time period details
-    Then I see the edit time period page
+    Then I see the edit "time period" metadata page
 
   Scenario: Editor can remove an internal note
     Given I am viewing the pre publication review page
