@@ -36,7 +36,7 @@
     "minimatch": "^11.0.13",
     "neostandard": "^0.14.2",
     "picomatch": "^4.0.7",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "stylelint": "^17.16.0",
     "stylelint-config-gds": "^3.0.0",
     "tinyglobby": "^0.2.17",
