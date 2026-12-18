@@ -150,6 +150,15 @@ Then("I see the pre publication review page") do
   expect(page).to have_content("Review time period")
 end
 
+Then("I see the pension pre publication review page") do
+  edition = V2::PensionEdition.last
+  expect(current_path).to eq(v2_document_edition_pre_publication_review_path(
+                               edition.document,
+                               edition,
+                             ))
+  expect(page).to have_content("Review pension")
+end
+
 Then("I see the internal note page") do
   edition = V2::TimePeriodEdition.last
   expect(current_path).to eq(v2_document_edition_internal_note_path(
@@ -215,13 +224,19 @@ Then("I see the edit date range page") do
   end
 end
 
-Then("I see the edit time period page") do
+Then("I see the edit {string} metadata page") do |block_type|
   within "h1" do
-    expect(page).to have_content("Edit time period")
+    expect(page).to have_content("Edit #{block_type}")
   end
 end
 
 And("I fill in the pension amount form correctly") do
   fill_in "edition[pension_amount_attributes][amount]", with: "145.30"
   select("a month")
+end
+
+When("I try to update the title") do
+  @updated_title = "Revised edition title"
+  fill_in "edition[title]", with: @updated_title
+  click_button("Save and continue")
 end

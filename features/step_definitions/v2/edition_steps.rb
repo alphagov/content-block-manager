@@ -213,6 +213,16 @@ Then("I am viewing the form to create a new pension edition") do
   end
 end
 
+Given("a pension edition exists in the {string} state") do |state|
+  organisation = Organisation.all.first
+  @pension_edition = create(:v2_pension_edition, lead_organisation_id: organisation.id, pension_amount: build(:v2_pension_amount), state:)
+  @document = @pension_edition.document
+end
+
+And("I am viewing the show document page for that pension edition") do
+  visit v2_document_path(@pension_edition.document)
+end
+
 def fill_in_edition_details(title:, description:, lead_organisation:, instructions:)
   fill_in "edition[title]", with: title
   fill_in "Description", with: description

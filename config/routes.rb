@@ -78,7 +78,7 @@ Rails.application.routes.draw do
       constraints EditionTypeConstraints.new("V2::PensionEdition") do
         scope as: :pension do
           resources :editions, only: %i[new create edit update], controller: "pension_editions" do
-            resource :pension_amount, only: %i[new create], as: "pension_amount", path: "pension-amount", controller: "pension_amounts"
+            resource :pension_amount, only: %i[new create edit update], as: "pension_amount", path: "pension-amount", controller: "pension_amounts"
           end
         end
       end
