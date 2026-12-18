@@ -1,18 +1,17 @@
 # Content Reuse
 
-The aim of the Content Reuse team is to:
+The aim of content reuse is to:
 
 > ... enable a single source of content truth, using modelled content across documents and channels, to promote
 > efficiency and accuracy
 
-Within publishing, we do this via the Content Block Manager and
+Within publishing, this is done via the Content Block Manager and
 functionality within Publishing API to process embed codes, which allow content to be embedded in documents and
 automatically update when the block changes.
 
 ## Contact
 
-The Content Reuse Team are available via Slack at
-[#govuk-publishing-content-reuse-dev](https://gds.slack.com/archives/C0776B04EJU)
+This app is managed by the Classification Systems Metadata team, who can be found on Slack at [#publishing-csmd-developers](https://gds.slack.com/archives/C0CRC97U4HX)
 
 ## More information
 
