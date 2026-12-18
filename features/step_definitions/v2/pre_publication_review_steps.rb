@@ -2,6 +2,10 @@ When("I am viewing the pre publication review page") do
   visit v2_document_edition_pre_publication_review_path(@time_period_edition.document, @time_period_edition)
 end
 
+When("I am viewing the pension pre publication review page") do
+  visit v2_document_edition_pre_publication_review_path(@pension_edition.document, @pension_edition)
+end
+
 When("I confirm that the block details are correct and continue") do
   check I18n.t("v2.edition.pre_publication_review.confirm")
   click_on "Create"
@@ -73,5 +77,43 @@ When("I follow the link to edit the change note") do
     within(".govuk-summary-list__row", text: "Public change note") do
       click_link("Edit")
     end
+  end
+end
+
+When("I try to edit the metadata") do
+  @updated_title = "Revised pension title"
+  within(".govuk-summary-card", text: "Pension details") do
+    click_link("Edit")
+  end
+  fill_in "edition[title]", with: @updated_title
+  click_button "Save and continue"
+end
+
+Then("I see that the metadata has been updated") do
+  within(".govuk-notification-banner--success") do
+    expect(page).to have_content(I18n.t("v2.pension_edition.update.success"))
+  end
+  within(".govuk-summary-card", text: "Pension details") do
+    expect(page).to have_selector(".govuk-summary-list__key", text: "Pension name")
+    expect(page).to have_selector(".govuk-summary-list__value", text: @updated_title)
+  end
+end
+
+When("I try to edit the pension amount") do
+  @updated_amount = "999.77"
+  within(".govuk-summary-card", text: "Amount details") do
+    click_link("Edit")
+  end
+  fill_in "edition[pension_amount_attributes][amount]", with: @updated_amount
+  click_button "Save and continue"
+end
+
+Then("I see that the amount has been updated") do
+  within(".govuk-notification-banner--success") do
+    expect(page).to have_content(I18n.t("v2.pension_edition.update.success"))
+  end
+  within(".govuk-summary-card", text: "Amount details") do
+    expect(page).to have_selector(".govuk-summary-list__key", text: "Amount")
+    expect(page).to have_selector(".govuk-summary-list__value", text: "£#{@updated_amount}")
   end
 end

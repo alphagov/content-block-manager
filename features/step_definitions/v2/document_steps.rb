@@ -110,3 +110,7 @@ Then("I see that the internal note is present on the timeline") do
     expect(page).to have_selector(".govuk-body", text: "Internal note to GDS editors")
   end
 end
+
+And("I click the link to complete the draft") do
+  click_link("Complete draft")
+end
