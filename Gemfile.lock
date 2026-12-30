@@ -428,7 +428,7 @@ GEM
       net-protocol
     netrc (0.11.0)
     nio4r (2.8.1)
-    nokodiff (1.1.0)
+    nokodiff (1.1.1)
       diff-lcs
     nokogiri (1.20.0)
       mini_portile2 (~> 2.8.2)
@@ -1217,7 +1217,7 @@ CHECKSUMS
   net-smtp (0.5.2) sha256=35103cc04d6b2d94632f9928ede07483c24b70b9c0db1f231fea43909b678f3c
   netrc (0.11.0) sha256=de1ce33da8c99ab1d97871726cba75151113f117146becbe45aa85cb3dabee3f
   nio4r (2.8.1) sha256=7ca970108771a5e390395774201714678765f8f7d887dfdc460c517cad465709
-  nokodiff (1.1.0) sha256=2b7061a5fb3d1c0b701bd34f57c670a00809a3431ef70a064924d98643f9ad40
+  nokodiff (1.1.1) sha256=440ef148307b81b395229ecb367c28313d979469c075d93a41b7ca74745c74aa
   nokogiri (1.20.0) sha256=7bf9df9f77579df2bb055b9dbf047ab1cdf3a5bc5e4d344f88c0b525959aea9e
   nokogiri (1.20.0-aarch64-linux-gnu) sha256=373f9d2e4cae6369758d952cde1b148152d1f154870a8e0ca9e7d642c02dab26
   nokogiri (1.20.0-aarch64-linux-musl) sha256=938630a907919a08f255e8781bed570ee63cc4bc8facfd2037e432d64d1da411
